@@ -6,7 +6,7 @@ import SplCard from "@/components/spl/SplCard"
 import SplDetailModal from "@/components/spl/SplDetailModal"
 import Input from "@/components/ui/Input"
 import toast from "react-hot-toast"
-import { format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, subMonths, isWithinInterval } from "date-fns"
+import { format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, subMonths, isWithinInterval, parseISO, startOfDay, endOfDay } from "date-fns"
 import { id } from "date-fns/locale"
 import { getEffectiveHours, getEffectiveMinutes } from "@/lib/spl-hours"
 import { isMorningOvertime } from "@/lib/spl-labels"
@@ -185,8 +185,10 @@ export default function HRViewPage() {
       }
       case "CUSTOM": {
         if (customStartDate && customEndDate) {
+          const rangeStart = startOfDay(parseISO(customStartDate))
+          const rangeEnd = endOfDay(parseISO(customEndDate))
           filtered = filtered.filter((spl) =>
-            isWithinInterval(new Date(spl.date), { start: new Date(customStartDate), end: new Date(customEndDate) })
+            isWithinInterval(new Date(spl.date), { start: rangeStart, end: rangeEnd })
           )
         }
         break
