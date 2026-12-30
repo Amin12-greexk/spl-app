@@ -132,7 +132,7 @@ export default function TelatInputPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div id="telat-header" className="bg-gradient-to-r from-green-600 to-green-700 rounded-2xl p-6 text-white shadow-lg">
+      <div id="telat-header" className="bg-green-700 rounded-xl p-6 text-white shadow-sm">
         <h1 className="text-2xl font-bold">Telat Input SPL</h1>
         <p className="text-green-100 text-sm mt-1">
           SPL yang dibuat oleh Super Admin dan menunggu tanda tangan Anda
@@ -161,7 +161,7 @@ export default function TelatInputPage() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {spls.map((spl) => (
-            <div key={spl.id} className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm hover-lift glow-green">
+            <div key={spl.id} className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <h3 className="font-semibold text-gray-900">
@@ -197,7 +197,7 @@ export default function TelatInputPage() {
               <Button
                 onClick={() => openSignature(spl)}
                 size="sm"
-                className="w-full motion-safe:hover:scale-[1.02]"
+                className="w-full"
               >
                 Tanda Tangan
               </Button>
@@ -208,9 +208,9 @@ export default function TelatInputPage() {
 
       {/* Signature Modal */}
       {selectedSpl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 !mt-0 flex items-center justify-center">
           <div className="absolute inset-0 bg-black/40 motion-safe:animate-fade-in" onClick={closeSignature} />
-          <div className="relative bg-white rounded-2xl shadow-xl w-full max-w-2xl mx-4 p-6 motion-safe:animate-scale-in">
+          <div className="relative bg-white rounded-xl shadow-lg w-full max-w-2xl mx-4 p-6 motion-safe:animate-scale-in">
             <h2 className="text-lg font-semibold text-gray-900 mb-1">
               Tanda Tangan SPL
             </h2>

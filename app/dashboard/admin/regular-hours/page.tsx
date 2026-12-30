@@ -263,7 +263,7 @@ export default function RegularHoursPage() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      <div className="bg-gradient-to-r from-green-600 to-green-700 rounded-xl shadow-lg p-6 text-white">
+      <div className="bg-green-700 rounded-xl shadow-sm p-6 text-white">
         <h1 className="text-2xl font-bold">Jam Kerja Reguler</h1>
         <p className="text-green-100 text-sm mt-1">
           Atur jam kerja reguler per user untuk validasi pengajuan lembur
@@ -276,7 +276,7 @@ export default function RegularHoursPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-6 space-y-6">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-6">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Pilih User <span className="text-red-500">*</span>
@@ -444,7 +444,7 @@ export default function RegularHoursPage() {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors font-medium disabled:opacity-50"
+              className="flex-1 bg-green-700 text-white py-3 rounded-lg hover:bg-green-800 transition-colors font-medium disabled:opacity-50"
             >
               {saving ? "Menyimpan..." : "Simpan Jam Reguler"}
             </button>
@@ -467,7 +467,7 @@ export default function RegularHoursPage() {
         </form>
       </div>
 
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-gray-900">Daftar Jam Reguler</h2>
           {loading && (
@@ -501,7 +501,7 @@ export default function RegularHoursPage() {
                         const end = parseTimeToMinutes(user.regularEndTime)
                         if (start !== null && end !== null && end < start) {
                           return (
-                            <span className="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-semibold rounded w-fit">
+                            <span className="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded w-fit">
                               Shift Malam
                             </span>
                           )
@@ -565,7 +565,7 @@ export default function RegularHoursPage() {
                           const end = parseTimeToMinutes(user.regularEndTime)
                           if (start !== null && end !== null && end < start) {
                             return (
-                              <span className="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-semibold rounded">
+                              <span className="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded">
                                 Shift Malam
                               </span>
                             )

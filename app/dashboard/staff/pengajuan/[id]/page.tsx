@@ -166,7 +166,7 @@ export default function SplDetailPage({ params }: { params: { id: string } }) {
         </Button>
       </div>
 
-      <div className="bg-white rounded-lg shadow-lg p-8 space-y-6">
+      <div className="bg-white rounded-lg shadow-sm p-8 space-y-6">
         <div className="flex items-center justify-between pb-4 border-b">
           <div>
             <h2 className="text-xl font-semibold text-gray-900">

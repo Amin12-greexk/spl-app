@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react"
 import Button from "@/components/ui/Button"
 import { useNotificationContext } from "@/components/notifications/Notificationprovider"
 import toast from "react-hot-toast"
+import Icon from "@/components/ui/Icon"
 
 /**
  * Komponen untuk mengontrol pengaturan notifikasi
@@ -92,7 +93,7 @@ export default function NotificationToggle() {
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-6">
         <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 text-2xl">⚠️</div>
+          <Icon name="warning" className="w-6 h-6 flex-shrink-0 text-red-600" />
           <div className="flex-1">
             <h3 className="text-sm font-semibold text-red-900 mb-2">
               Konfigurasi Firebase Tidak Lengkap
@@ -104,10 +105,10 @@ export default function NotificationToggle() {
             <div className="text-xs text-red-600">
               <strong>Status:</strong>
               <ul className="mt-1 ml-4 list-disc">
-                <li>Service Worker: {firebaseStatus.isServiceWorkerSupported ? '✅' : '❌'}</li>
-                <li>Notification API: {firebaseStatus.isNotificationSupported ? '✅' : '❌'}</li>
-                <li>Firebase App: {firebaseStatus.isInitialized ? '✅' : '❌'}</li>
-                <li>Firebase Messaging: {firebaseStatus.isMessagingReady ? '✅' : '❌'}</li>
+                <li>Service Worker: {firebaseStatus.isServiceWorkerSupported ? 'OK' : 'Tidak'}</li>
+                <li>Notification API: {firebaseStatus.isNotificationSupported ? 'OK' : 'Tidak'}</li>
+                <li>Firebase App: {firebaseStatus.isInitialized ? 'OK' : 'Tidak'}</li>
+                <li>Firebase Messaging: {firebaseStatus.isMessagingReady ? 'OK' : 'Tidak'}</li>
               </ul>
             </div>
           </div>
@@ -121,7 +122,7 @@ export default function NotificationToggle() {
     return (
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
         <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 text-2xl">📱</div>
+          <Icon name="bell" className="w-6 h-6 flex-shrink-0 text-gray-400" />
           <div className="flex-1">
             <h3 className="text-sm font-semibold text-gray-900 mb-2">
               Notifikasi Tidak Didukung
@@ -139,9 +140,7 @@ export default function NotificationToggle() {
   return (
     <div className="bg-white border border-gray-200 rounded-lg p-6">
       <div className="flex items-start gap-3 mb-4">
-        <div className="flex-shrink-0 text-2xl">
-          {isSubscribed ? '🔔' : '🔕'}
-        </div>
+        <Icon name="bell" className={`w-6 h-6 flex-shrink-0 ${isSubscribed ? "text-green-700" : "text-gray-400"}`} />
         <div className="flex-1">
           <h3 className="text-sm font-semibold text-gray-900 mb-1">
             Notifikasi Push
@@ -160,7 +159,7 @@ export default function NotificationToggle() {
                 ? 'bg-green-100 text-green-800' 
                 : 'bg-gray-100 text-gray-800'
             }`}>
-              {isSubscribed ? '✅ Aktif' : '⭕ Tidak Aktif'}
+              {isSubscribed ? 'Aktif' : 'Tidak Aktif'}
             </span>
           </div>
         </div>
@@ -175,7 +174,7 @@ export default function NotificationToggle() {
             size="sm"
             className="flex-1"
           >
-            {isLoading ? "Mengaktifkan..." : "🔔 Aktifkan Notifikasi"}
+            {isLoading ? "Mengaktifkan..." : "Aktifkan Notifikasi"}
           </Button>
         ) : (
           <>
@@ -185,7 +184,7 @@ export default function NotificationToggle() {
               variant="secondary"
               size="sm"
             >
-              {isUnsubscribing ? "Menonaktifkan..." : "🔕 Nonaktifkan"}
+              {isUnsubscribing ? "Menonaktifkan..." : "Nonaktifkan"}
             </Button>
             
             {/* Test Notification Button (Development only) */}
@@ -205,7 +204,7 @@ export default function NotificationToggle() {
                 variant="ghost"
                 size="sm"
               >
-                🧪 Test
+                Test
               </Button>
             )}
           </>

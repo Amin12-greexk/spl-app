@@ -27,7 +27,7 @@ export default function DashboardLayout({
 
   if (status === "loading") {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-green-50 to-white">
+      <div className="flex items-center justify-center min-h-screen bg-gray-50">
         <div className="flex flex-col items-center space-y-4">
           <div className="w-16 h-16 relative">
             <Image
@@ -35,7 +35,7 @@ export default function DashboardLayout({
               alt="Logo PT Tunas Esta Indonesia"
               fill
               sizes="64px"
-              className="object-contain drop-shadow-md"
+              className="object-contain"
               priority
             />
           </div>
@@ -52,7 +52,7 @@ export default function DashboardLayout({
 
   return (
     <NotificationProvider>
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-green-50">
+      <div className="min-h-screen bg-gray-50">
         {/* Mobile Sidebar Overlay */}
         {sidebarOpen && (
           <div
@@ -71,7 +71,7 @@ export default function DashboardLayout({
           <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
           {/* Main Content */}
-          <main className="flex-1 min-w-0 w-full lg:ml-64 transition-all duration-200">
+          <main className="flex-1 min-w-0 w-full lg:ml-64 ">
             <div className="p-4 sm:p-6 lg:p-8 pb-20 lg:pb-8">
               <div className="w-full max-w-[1600px] mx-auto">
                 {children}

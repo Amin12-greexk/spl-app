@@ -233,7 +233,7 @@ export default function AdminAttendancePage() {
     return (
       <div className="flex min-h-[480px] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="h-14 w-14 animate-spin rounded-full border-4 border-slate-200 border-t-red-600"></div>
+          <div className="h-14 w-14 animate-spin rounded-full border-4 border-slate-200 border-t-green-600"></div>
           <p className="text-sm font-medium text-slate-600">
             Memuat menu absensi super admin...
           </p>
@@ -244,64 +244,55 @@ export default function AdminAttendancePage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.16),_transparent_34%),linear-gradient(135deg,_#1f2937,_#111827_55%,_#991b1b)] p-6 text-white shadow-2xl sm:p-8">
+      <div className="overflow-hidden rounded-xl bg-green-700 p-6 text-white shadow-sm sm:p-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-red-100">
-              Super Admin Attendance
-            </p>
-            <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
+            <h1 className="text-2xl font-bold sm:text-3xl">
               Cek Absensi Karyawan
             </h1>
             <p className="mt-3 max-w-3xl text-sm text-slate-200 sm:text-base">
-              Tampilan ini memakai API absensi yang sama seperti modul HR, tetapi
-              disusun ulang agar pencarian user dan pembacaan status harian lebih
-              cepat.
+              Cari karyawan, lalu buka detail untuk melihat scan harian.
             </p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-slate-100 backdrop-blur-sm">
-            Fokus utama: cari user lebih cepat, buka detail, lalu baca scan harian
-            tanpa tabel yang terlalu lebar.
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-600">
             Total User
           </p>
           <p className="mt-2 text-3xl font-bold text-slate-900">
             {summary.totalUsers}
           </p>
         </div>
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-600">
             Punya PIN
           </p>
-          <p className="mt-2 text-3xl font-bold text-emerald-900">
+          <p className="mt-2 text-3xl font-bold tabular-nums text-slate-900">
             {summary.withPin}
           </p>
         </div>
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-600">
             Departemen
           </p>
-          <p className="mt-2 text-3xl font-bold text-amber-900">
+          <p className="mt-2 text-3xl font-bold tabular-nums text-slate-900">
             {summary.departments}
           </p>
         </div>
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-rose-700">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-600">
             Jam Reguler Kosong
           </p>
-          <p className="mt-2 text-3xl font-bold text-rose-900">
+          <p className="mt-2 text-3xl font-bold tabular-nums text-red-700">
             {summary.withoutRegularHours}
           </p>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1fr_240px_auto_auto]">
           <div className="relative">
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
@@ -324,13 +315,13 @@ export default function AdminAttendancePage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Cari nama, email, PIN, role, atau departemen..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm text-slate-900 outline-none transition focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-500"
             />
           </div>
           <select
             value={departmentFilter}
             onChange={(event) => setDepartmentFilter(event.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-red-300 focus:ring-2 focus:ring-red-100"
+            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-500"
           >
             <option value="ALL">Semua Departemen</option>
             {departmentOptions.map((department) => (
@@ -373,14 +364,14 @@ export default function AdminAttendancePage() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {usersLoading && users.length === 0 ? (
-          <div className="col-span-full rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-red-600"></div>
+          <div className="col-span-full rounded-xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-green-600"></div>
             <p className="mt-4 text-sm font-medium text-slate-600">
               Memuat daftar karyawan...
             </p>
           </div>
         ) : currentItems.length === 0 ? (
-          <div className="col-span-full rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+          <div className="col-span-full rounded-xl border border-slate-200 bg-white p-10 text-center shadow-sm">
             <p className="text-lg font-semibold text-slate-900">
               Tidak ada user yang cocok
             </p>
@@ -395,11 +386,11 @@ export default function AdminAttendancePage() {
             return (
               <div
                 key={user.id}
-                className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
+                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-red-700 text-sm font-bold text-white shadow-sm">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-700 text-sm font-bold text-white shadow-sm">
                       {getInitials(user.name)}
                     </div>
                     <div className="min-w-0">
@@ -411,38 +402,38 @@ export default function AdminAttendancePage() {
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600">
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
                     {user.role}
                   </span>
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-2xl bg-slate-50 p-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  <div className="rounded-xl bg-slate-50 p-3">
+                    <p className="text-xs font-semibold text-slate-500">
                       PIN
                     </p>
                     <p className="mt-1 font-mono text-slate-900">
                       {user.pin || "-"}
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 p-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  <div className="rounded-xl bg-slate-50 p-3">
+                    <p className="text-xs font-semibold text-slate-500">
                       Jam Reguler
                     </p>
                     <p className="mt-1 font-medium text-slate-900">
                       {getRegularHoursLabel(user)}
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 p-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  <div className="rounded-xl bg-slate-50 p-3">
+                    <p className="text-xs font-medium text-slate-600">
                       Departemen
                     </p>
                     <p className="mt-1 font-medium text-slate-900">
                       {getDepartmentLabel(user)}
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-slate-50 p-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  <div className="rounded-xl bg-slate-50 p-3">
+                    <p className="text-xs font-semibold text-slate-500">
                       Posisi
                     </p>
                     <p className="mt-1 font-medium text-slate-900">
@@ -462,7 +453,7 @@ export default function AdminAttendancePage() {
                       href={`/dashboard/admin/absensi/${encodeURIComponent(
                         user.pin || ""
                       )}`}
-                      className="inline-flex items-center justify-center rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
+                      className="inline-flex items-center justify-center rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800"
                     >
                       Buka Detail
                     </Link>

@@ -46,9 +46,7 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+  background: rgb(var(--background-start-rgb));
 }
 
 /* ========================================
@@ -70,7 +68,7 @@ body {
 /* Smooth transitions for interactive elements */
 @layer utilities {
   .transition-micro {
-    @apply transition-all duration-200 ease-out;
+    @apply transition-colors duration-150 ease-out;
   }
 
   .transition-micro-fast {

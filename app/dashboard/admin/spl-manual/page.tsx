@@ -390,13 +390,13 @@ export default function ManualSPLPage() {
   return (
     <div className="max-w-6xl mx-auto">
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="sticky top-0 z-10 rounded-xl border border-gray-200 bg-white/95 p-3 shadow-sm backdrop-blur">
+        <div className="sticky top-0 z-10 rounded-xl border border-gray-200 bg-white/95 p-3 shadow-sm">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="text-xl font-semibold text-gray-900">
                 Daftar SPL Manual
               </h1>
-              <span className="rounded-full bg-red-50 px-3 py-1 text-sm font-semibold text-red-700">
+              <span className="rounded-full bg-gray-100 px-3 py-1 text-sm font-semibold text-gray-700">
                 {entries.length} baris
               </span>
               <label className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm font-medium text-amber-900">
@@ -413,7 +413,7 @@ export default function ManualSPLPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+                className="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-green-800 disabled:opacity-50"
               >
                 {loading
                   ? `Membuat ${entries.length} SPL...`
@@ -436,7 +436,7 @@ export default function ManualSPLPage() {
             type="button"
             onClick={addEntry}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
           >
             <svg
               className="h-4 w-4"
@@ -532,7 +532,7 @@ export default function ManualSPLPage() {
                     onChange={(e) =>
                       updateEntry(entry.id, { userId: e.target.value })
                     }
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
                     required
                   >
                     <option value="">-- Pilih Karyawan --</option>
@@ -577,7 +577,7 @@ export default function ManualSPLPage() {
                         updateEntry(entry.id, { date: e.target.value })
                       }
                       max={todayInputValue}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
                       required
                     />
                   </div>
@@ -595,7 +595,7 @@ export default function ManualSPLPage() {
                           onChange={() =>
                             updateEntry(entry.id, { endDayOffset: 0 })
                           }
-                          className="h-4 w-4 text-red-600 border-gray-300"
+                          className="h-4 w-4 text-green-600 border-gray-300"
                         />
                         1 Hari
                       </label>
@@ -607,7 +607,7 @@ export default function ManualSPLPage() {
                           onChange={() =>
                             updateEntry(entry.id, { endDayOffset: 1 })
                           }
-                          className="h-4 w-4 text-red-600 border-gray-300"
+                          className="h-4 w-4 text-green-600 border-gray-300"
                         />
                         2 Hari (Selesai Besok)
                       </label>
@@ -632,7 +632,7 @@ export default function ManualSPLPage() {
                       }
                       showWib
                       required
-                      selectClassName="focus:ring-red-500 focus:border-red-500"
+                      selectClassName="focus:ring-green-500 focus:border-green-500"
                     />
                   </div>
                   <div>
@@ -653,7 +653,7 @@ export default function ManualSPLPage() {
                             : "Shift lintas hari terdeteksi"
                           : undefined
                       }
-                      selectClassName="focus:ring-red-500 focus:border-red-500"
+                      selectClassName="focus:ring-green-500 focus:border-green-500"
                     />
                   </div>
                 </div>
@@ -696,7 +696,7 @@ export default function ManualSPLPage() {
                         updateEntry(entry.id, { projectName: e.target.value })
                       }
                       placeholder="Nama project yang dikerjakan"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
                     />
                   </div>
 
@@ -711,7 +711,7 @@ export default function ManualSPLPage() {
                       }
                       placeholder="Jelaskan alasan lembur..."
                       rows={3}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
                       required
                     />
                   </div>
@@ -726,7 +726,7 @@ export default function ManualSPLPage() {
             type="button"
             onClick={addEntry}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
           >
             <svg
               className="h-4 w-4"

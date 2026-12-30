@@ -148,7 +148,7 @@ export default function EmployeeMirrorPage() {
   if (!mounted || loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-4 border-red-200 border-t-red-600" />
+        <div className="animate-spin rounded-full h-16 w-16 border-4 border-green-200 border-t-green-600" />
       </div>
     )
   }
@@ -157,18 +157,18 @@ export default function EmployeeMirrorPage() {
     <div className="space-y-5 px-1">
 
       {/* ── Hero header ── */}
-      <div className="rounded-xl bg-slate-900 p-5 text-white">
+      <div className="rounded-xl bg-green-700 p-5 text-white">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <p className="text-xs font-semibold text-green-100">
               Mirror Data
             </p>
             <h1 className="mt-1.5 text-2xl font-bold tracking-tight">Tabel Karyawan</h1>
-            <p className="mt-1.5 max-w-lg text-sm text-slate-400 leading-relaxed">
-              Data karyawan langsung dari tabel <code className="text-slate-200 bg-slate-800 px-1 py-0.5 rounded text-xs">users</code> untuk pengecekan keaslian data.
+            <p className="mt-1.5 max-w-lg text-sm text-green-100 leading-relaxed">
+              Data karyawan langsung dari tabel <code className="text-white bg-green-800 px-1 py-0.5 rounded text-xs">users</code> untuk pengecekan keaslian data.
             </p>
           </div>
-          <span className="self-start sm:self-auto text-xs text-slate-400 border border-slate-700 rounded-lg px-3 py-2 bg-slate-800 whitespace-nowrap">
+          <span className="self-start sm:self-auto text-xs text-green-100 border border-white/15 rounded-lg px-3 py-2 bg-white/10 whitespace-nowrap">
             Sumber: <span className="font-semibold text-white">tabel users</span>
           </span>
         </div>
@@ -260,34 +260,34 @@ export default function EmployeeMirrorPage() {
                 {/* Card detail grid */}
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs border-t border-gray-100 pt-3">
                   <div>
-                    <p className="text-gray-400 uppercase tracking-wide text-[10px] mb-0.5">PIN</p>
+                    <p className="text-gray-400 text-xs mb-0.5">PIN</p>
                     <p className="font-mono font-medium text-gray-800">{employee.pin}</p>
                   </div>
                   <div>
-                    <p className="text-gray-400 uppercase tracking-wide text-[10px] mb-0.5">Departemen</p>
+                    <p className="text-gray-400 text-xs mb-0.5">Departemen</p>
                     <p className="font-medium text-gray-800">{departmentLabel}</p>
                   </div>
                   <div>
-                    <p className="text-gray-400 uppercase tracking-wide text-[10px] mb-0.5">Supervisor</p>
+                    <p className="text-gray-400 text-xs mb-0.5">Supervisor</p>
                     <p className="font-medium text-gray-800">{employee.supervisor?.name || "-"}</p>
                   </div>
                   <div>
-                    <p className="text-gray-400 uppercase tracking-wide text-[10px] mb-0.5">Jabatan</p>
+                    <p className="text-gray-400 text-xs mb-0.5">Jabatan</p>
                     <p className="font-medium text-gray-800">{employee.position || "-"}</p>
                   </div>
                   <div>
-                    <p className="text-gray-400 uppercase tracking-wide text-[10px] mb-0.5">Jam reguler</p>
+                    <p className="text-gray-400 text-xs mb-0.5">Jam reguler</p>
                     <p className="font-medium text-gray-800">{regularHours}</p>
                   </div>
                   <div>
-                    <p className="text-gray-400 uppercase tracking-wide text-[10px] mb-0.5">Diupdate</p>
+                    <p className="text-gray-400 text-xs mb-0.5">Diupdate</p>
                     <p className="font-medium text-gray-800">{formatDateTime(employee.updatedAt)}</p>
                   </div>
                 </div>
 
                 {/* ID row */}
                 <div className="border-t border-gray-100 pt-2.5 flex items-center justify-between gap-2">
-                  <p className="font-mono text-[10px] text-gray-400 truncate">{employee.id}</p>
+                  <p className="font-mono text-xs text-gray-400 truncate">{employee.id}</p>
                   <Link
                     href={`/dashboard/admin/employee-mirror/${employee.id}`}
                     className="flex-shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
@@ -323,7 +323,7 @@ export default function EmployeeMirrorPage() {
                   ].map((col) => (
                     <th
                       key={col}
-                      className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap"
+                      className="px-4 py-3 text-left text-xs font-semibold text-slate-500 whitespace-nowrap"
                     >
                       {col}
                     </th>

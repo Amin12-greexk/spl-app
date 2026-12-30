@@ -229,12 +229,12 @@ export default function EmployeeMirrorSplPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-white p-6 rounded-xl shadow-sm border border-slate-100">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-            Audit View • Mirroring Employee
+          <p className="text-xs font-bold text-slate-400">
+            Mode audit
           </p>
-          <h1 className="mt-1 text-2xl font-black text-slate-900 flex items-center gap-2">
+          <h1 className="mt-1 text-2xl font-bold text-slate-900 flex items-center gap-2">
             <span className="h-8 w-1 bg-red-600 rounded-full"></span>
             {user?.name || "Karyawan"}
           </h1>
@@ -247,7 +247,7 @@ export default function EmployeeMirrorSplPage() {
         </div>
         <Link
           href="/dashboard/admin/employee-mirror"
-          className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-all hover:shadow-md"
+          className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-all"
         >
           <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -258,21 +258,21 @@ export default function EmployeeMirrorSplPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         <div className="rounded-xl border border-slate-100 bg-white p-3 shadow-sm lg:p-4">
-          <p className="text-[10px] font-bold text-slate-400 uppercase">Email</p>
+          <p className="text-xs font-medium text-gray-600">Email</p>
           <p className="mt-0.5 text-xs lg:text-sm font-semibold text-slate-900 truncate">
             {user?.email || "-"}
           </p>
         </div>
         <div className="rounded-xl border border-slate-100 bg-white p-3 shadow-sm lg:p-4">
-          <p className="text-[10px] font-bold text-slate-400 uppercase">Departemen</p>
+          <p className="text-xs font-medium text-gray-600">Departemen</p>
           <p className="mt-0.5 text-xs lg:text-sm font-semibold text-slate-900 truncate">
             {user?.department?.name || user?.departmentName || "-"}
           </p>
         </div>
         <div className="col-span-2 lg:col-span-1 rounded-xl border border-slate-100 bg-white p-3 shadow-sm lg:p-4">
-          <p className="text-[10px] font-bold text-slate-400 uppercase">Mode Akses</p>
+          <p className="text-xs font-medium text-gray-600">Mode Akses</p>
           <p className="mt-0.5 text-xs lg:text-sm font-semibold text-red-600 flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-red-600 animate-pulse"></span>
+            <span className="h-2 w-2 rounded-full bg-red-600"></span>
             Audit: {mirrorMode}
           </p>
         </div>
@@ -284,7 +284,7 @@ export default function EmployeeMirrorSplPage() {
             <select
               value={monthFilter}
               onChange={(e) => setMonthFilter(e.target.value)}
-              className="w-full appearance-none rounded-xl border border-gray-200 bg-slate-50 py-2.5 pl-4 pr-10 text-xs font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="w-full appearance-none rounded-xl border border-gray-200 bg-slate-50 py-2.5 pl-4 pr-10 text-xs font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500"
             >
               <option value="ALL">Semua Periode</option>
               {monthOptions.map((option) => (
@@ -305,7 +305,7 @@ export default function EmployeeMirrorSplPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari alasan, status, pimpinan..."
-              className="w-full rounded-xl border border-gray-200 bg-slate-50 py-2.5 pl-10 pr-4 text-xs font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all"
+              className="w-full rounded-xl border border-gray-200 bg-slate-50 py-2.5 pl-10 pr-4 text-xs font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 transition-all"
             />
             <div className="absolute inset-y-0 left-0 flex items-center pl-3">
               <svg className="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -324,29 +324,29 @@ export default function EmployeeMirrorSplPage() {
           </div>
         ) : (
           filteredSpls.map((spl) => (
-            <div key={spl.id} className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-3">
+            <div key={spl.id} className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded">
+                <span className="text-xs font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded">
                   {new Date(spl.date).toLocaleDateString("id-ID", { day: '2-digit', month: 'short', year: 'numeric' })}
                 </span>
                 {getStatusBadge(spl.status)}
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[9px] font-bold text-slate-400 uppercase">Lembur</p>
+                  <p className="text-xs font-medium text-gray-600">Lembur</p>
                   <p className="text-xs font-bold text-slate-800">{spl.startTime} - {spl.endTime}</p>
                 </div>
                 <div>
-                  <p className="text-[9px] font-bold text-slate-400 uppercase">Realisasi</p>
+                  <p className="text-xs font-medium text-gray-600">Realisasi</p>
                   <p className="text-xs font-bold text-emerald-600">{getActualRangeLabel(spl)}</p>
                 </div>
               </div>
               <div>
-                <p className="text-[9px] font-bold text-slate-400 uppercase mb-1">Alasan</p>
+                <p className="text-xs font-medium text-gray-600 mb-1">Alasan</p>
                 <p className="text-xs text-slate-600 italic">&quot;{spl.reason}&quot;</p>
               </div>
               <div className="pt-2 border-t border-slate-50 flex items-center justify-between">
-                <span className="text-[10px] text-slate-500">Pimpinan: <span className="font-bold">{getLeaderName(spl)}</span></span>
+                <span className="text-xs text-slate-500">Pimpinan: <span className="font-bold">{getLeaderName(spl)}</span></span>
               </div>
             </div>
           ))
@@ -359,13 +359,13 @@ export default function EmployeeMirrorSplPage() {
           <table className="min-w-full text-sm">
             <thead className="bg-slate-50 text-slate-500">
               <tr>
-                <th className="px-4 py-4 text-left text-[10px] font-bold uppercase tracking-wider">Tanggal</th>
-                <th className="px-4 py-4 text-left text-[10px] font-bold uppercase tracking-wider hidden lg:table-cell">Pimpinan</th>
-                <th className="px-4 py-4 text-left text-[10px] font-bold uppercase tracking-wider hidden xl:table-cell">Reguler</th>
-                <th className="px-4 py-4 text-left text-[10px] font-bold uppercase tracking-wider">Jam Lembur</th>
-                <th className="px-4 py-4 text-left text-[10px] font-bold uppercase tracking-wider">Realisasi</th>
-                <th className="px-4 py-4 text-left text-[10px] font-bold uppercase tracking-wider hidden md:table-cell">Alasan</th>
-                <th className="px-4 py-4 text-center text-[10px] font-bold uppercase tracking-wider">Status</th>
+                <th className="px-4 py-4 text-left text-xs font-bold">Tanggal</th>
+                <th className="px-4 py-4 text-left text-xs font-bold hidden lg:table-cell">Pimpinan</th>
+                <th className="px-4 py-4 text-left text-xs font-bold hidden xl:table-cell">Reguler</th>
+                <th className="px-4 py-4 text-left text-xs font-bold">Jam Lembur</th>
+                <th className="px-4 py-4 text-left text-xs font-bold">Realisasi</th>
+                <th className="px-4 py-4 text-left text-xs font-bold hidden md:table-cell">Alasan</th>
+                <th className="px-4 py-4 text-center text-xs font-bold">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
@@ -391,7 +391,7 @@ export default function EmployeeMirrorSplPage() {
                     <td className="px-4 py-4 whitespace-nowrap">
                       <div className="flex flex-col">
                         <span className="font-bold text-slate-800">{spl.startTime} - {spl.endTime}</span>
-                        <span className="text-[10px] text-slate-400 xl:hidden">Reg: {getRegularHoursLabel(spl)}</span>
+                        <span className="text-xs text-slate-400 xl:hidden">Reg: {getRegularHoursLabel(spl)}</span>
                       </div>
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap">

@@ -720,7 +720,7 @@ const capturePhoto = async () => {
   return (
     <div className="max-w-5xl mx-auto pb-24">
       {/* Compact Header */}
-      <div className="bg-gradient-to-r from-green-600 to-green-700 rounded-xl p-4 sm:p-6 text-white shadow-lg mb-6">
+      <div className="bg-green-700 rounded-xl p-4 sm:p-6 text-white shadow-sm mb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
@@ -737,7 +737,7 @@ const capturePhoto = async () => {
       </div>
 
       {/* Form Section */}
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-4 sm:p-6">
           <div className="space-y-6">
             {/* Basic Info - Compact Grid */}
@@ -800,7 +800,7 @@ const capturePhoto = async () => {
                       <span className="text-xs text-gray-500 ml-2 flex items-center gap-1">
                         ({regularHours.start} - {regularHours.end})
                         {overnightRegular && (
-                          <span className="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-semibold rounded">
+                          <span className="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded">
                             Keesokan Hari
                           </span>
                         )}
@@ -899,7 +899,7 @@ const capturePhoto = async () => {
                       type="button"
                       onClick={() => setMode("AUTO")}
                       className={`px-3 py-1.5 text-sm font-medium transition-micro ${
-                        isAutoMode ? "bg-green-600 text-white" : "bg-white text-gray-700 hover:bg-green-50"
+                        isAutoMode ? "bg-green-700 text-white" : "bg-white text-gray-700 hover:bg-green-50"
                       }`}
                     >
                       Otomatis
@@ -908,7 +908,7 @@ const capturePhoto = async () => {
                       type="button"
                       onClick={() => setMode("MANUAL")}
                       className={`px-3 py-1.5 text-sm font-medium transition-micro ${
-                        !isAutoMode ? "bg-green-600 text-white" : "bg-white text-gray-700 hover:bg-green-50"
+                        !isAutoMode ? "bg-green-700 text-white" : "bg-white text-gray-700 hover:bg-green-50"
                       }`}
                     >
                       Manual
@@ -1025,7 +1025,7 @@ const capturePhoto = async () => {
                 </label>
                 <textarea
                   placeholder="Jelaskan kenapa SPL baru diajukan sekarang..."
-                  className="flex w-full rounded-xl border-2 border-orange-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 min-h-[80px] motion-safe:transition-all motion-safe:duration-200"
+                  className="flex w-full rounded-xl border-2 border-orange-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 min-h-[80px] motion-safe:transition-all motion-safe:duration-200"
                   value={formData.lateReason}
                   onChange={(e) => setFormData({ ...formData, lateReason: e.target.value })}
                   required
@@ -1050,7 +1050,7 @@ const capturePhoto = async () => {
                   <span className="text-sm font-semibold text-gray-900">Foto Bukti Lembur</span>
                   <span className="text-xs text-red-500">(Wajib)</span>
                   {imagePreview && (
-                    <span className="ml-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">✓ Uploaded</span>
+                    <span className="ml-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">Terunggah</span>
                   )}
                 </div>
                 <svg
@@ -1163,7 +1163,7 @@ const capturePhoto = async () => {
             {/* Tanda Tangan */}
             <div id="spl-ttd">
               <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
-                <svg className="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                 </svg>
                 Tanda Tangan <span className="text-red-500">*</span>
@@ -1247,7 +1247,7 @@ const capturePhoto = async () => {
       <button
         type="button"
         onClick={capturePhoto}
-        className="bg-green-600 text-white px-8 py-3 rounded-full"
+        className="bg-green-700 text-white px-8 py-3 rounded-full"
       >
         Ambil
       </button>
@@ -1257,7 +1257,7 @@ const capturePhoto = async () => {
   </div>
 )}
       {/* Sticky Action Buttons - Bottom */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl z-40 motion-safe:animate-slide-up">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-40 motion-safe:animate-slide-up">
         <div className="max-w-5xl mx-auto px-4 py-3 sm:py-4">
           <div className="flex gap-3">
             <Button
@@ -1276,7 +1276,7 @@ const capturePhoto = async () => {
               type="submit"
               disabled={isLoading}
               onClick={handleSubmit}
-              className="flex-1 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-medium py-3 px-6 rounded-lg shadow-lg hover:shadow-xl"
+              className="flex-1 bg-green-700 hover:bg-green-800 text-white font-medium py-3 px-6 rounded-lg shadow-sm"
             >
               {isLoading ? (
                 <>

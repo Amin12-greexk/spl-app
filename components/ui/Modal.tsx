@@ -57,7 +57,7 @@ export default function Modal({
         />
 
         {/* Modal */}
-        <div className={`relative bg-white rounded-t-2xl sm:rounded-lg shadow-xl w-full ${sizeClasses[size]} p-4 sm:p-6 z-10 max-h-[90vh] sm:max-h-[85vh] overflow-y-auto motion-safe:animate-scale-in`}>
+        <div className={`relative bg-white rounded-t-xl sm:rounded-lg shadow-lg w-full ${sizeClasses[size]} p-4 sm:p-6 z-10 max-h-[90vh] sm:max-h-[85vh] overflow-y-auto motion-safe:animate-scale-in`}>
           {/* Header */}
           <div className="flex items-center justify-between mb-4 sticky top-0 bg-white pb-3 border-b sm:border-0">
             <h3 className="text-base sm:text-lg font-semibold text-gray-900">

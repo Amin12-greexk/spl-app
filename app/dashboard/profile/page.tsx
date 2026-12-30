@@ -194,10 +194,10 @@ export default function ProfilePage() {
       </div>
 
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="bg-gradient-to-r from-green-600 to-green-700 px-6 py-8">
+        <div className="bg-green-700 px-6 py-8">
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <div className="relative group">
-              <div className="w-24 h-24 rounded-full bg-white border-4 border-white/20 overflow-hidden flex items-center justify-center shadow-lg">
+              <div className="w-24 h-24 rounded-full bg-white border-4 border-white/20 overflow-hidden flex items-center justify-center shadow-sm">
                 {profile.image ? (
                   <Image
                     src={profile.image}
@@ -222,7 +222,7 @@ export default function ProfilePage() {
                   </div>
                 )}
               </div>
-              <label className="absolute bottom-0 right-0 bg-white p-1.5 rounded-full shadow-md border border-gray-100 cursor-pointer hover:bg-gray-50 transition-all hover:scale-110 group-hover:shadow-lg">
+              <label className="absolute bottom-0 right-0 bg-white p-1.5 rounded-full shadow-md border border-gray-100 cursor-pointer hover:bg-gray-50 transition-all group-">
                 <input
                   type="file"
                   className="hidden"
@@ -404,7 +404,7 @@ export default function ProfilePage() {
           <Button
             type="submit"
             disabled={isLoading}
-            className="bg-green-600 hover:bg-green-700 text-white"
+            className="bg-green-700 hover:bg-green-800 text-white"
           >
             {isLoading ? (
               <div className="flex items-center gap-2">

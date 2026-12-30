@@ -5,7 +5,6 @@ import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import toast from "react-hot-toast"
-import { usePageLoadAnimation, useStaggerAnimation, useFocusScale } from "@/hooks/useGSAP"
 
 export default function LoginForm() {
   const router = useRouter()
@@ -15,28 +14,6 @@ export default function LoginForm() {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-  })
-
-  const cardContainerRef = usePageLoadAnimation<HTMLDivElement>({
-    direction: "up",
-    distance: 30,
-    duration: 0.8,
-    delay: 0.2
-  })
-
-  const formRef = useStaggerAnimation<HTMLFormElement>({
-    stagger: 0.1,
-    delay: 0.4
-  })
-
-  const emailInputRef = useFocusScale<HTMLInputElement>(1.02)
-  const passwordInputRef = useFocusScale<HTMLInputElement>(1.02)
-
-  const rightPanelRef = usePageLoadAnimation<HTMLDivElement>({
-    direction: "up",
-    distance: 20,
-    duration: 0.8,
-    delay: 0.6
   })
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -71,19 +48,17 @@ export default function LoginForm() {
 
   return (
     <div
-      ref={cardContainerRef}
-      className={`w-full max-w-5xl overflow-hidden rounded-[22px] border border-green-100 bg-white shadow-[0_16px_46px_rgba(21,128,61,0.16)] ${hasError ? "motion-safe:animate-shake" : ""}`}
+      className={`w-full max-w-5xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm ${hasError ? "motion-safe:animate-shake" : ""}`}
     >
       <div className="grid min-h-[560px] grid-cols-1 lg:grid-cols-2">
-        <section className="flex items-center justify-center bg-[#f8faf8] px-6 py-8 sm:px-10 lg:px-12">
+        <section className="flex items-center justify-center px-6 py-8 sm:px-10 lg:px-12">
           <div className="w-full max-w-[340px]">
-            <p className="mb-3 inline-flex rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold tracking-[0.06em] text-green-700">
-              SPL TUNAS ESTA INDONESIA
+            <p className="mb-3 text-center text-sm font-medium text-green-700 sm:text-left">
+              SPL Tunas Esta Indonesia
             </p>
 
             <h1
               className="mb-3 text-center text-3xl font-semibold tracking-tight text-gray-900 sm:text-left sm:text-4xl"
-              style={{ fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" }}
             >
               Masuk
             </h1>
@@ -92,46 +67,34 @@ export default function LoginForm() {
               Gunakan akun Anda untuk mengakses sistem pengajuan lembur.
             </p>
 
-            <div className="mb-5 flex items-center justify-center gap-3 sm:justify-start">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-green-200 bg-white text-xs font-semibold text-green-700">
-                S
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-green-200 bg-white text-xs font-semibold text-green-700">
-                P
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-green-200 bg-white text-xs font-semibold text-green-700">
-                L
-              </span>
-            </div>
-
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
-              <div data-animate>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
                 <input
-                  ref={emailInputRef}
                   type="email"
                   placeholder="Email"
+                  aria-label="Email"
                   value={formData.email}
                   onChange={(e) => {
                     setFormData({ ...formData, email: e.target.value })
                     setHasError(false)
                   }}
-                  className="h-11 w-full rounded-md border border-green-100 bg-white px-4 text-sm text-gray-800 placeholder:text-gray-500 focus:outline-none"
+                  className="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-800 placeholder:text-gray-500 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600/20"
                   required
                 />
               </div>
 
-              <div data-animate>
+              <div>
                 <div className="relative">
                   <input
-                    ref={passwordInputRef}
                     type={showPassword ? "text" : "password"}
                     placeholder="Password"
+                    aria-label="Password"
                     value={formData.password}
                     onChange={(e) => {
                       setFormData({ ...formData, password: e.target.value })
                       setHasError(false)
                     }}
-                    className="h-11 w-full rounded-md border border-green-100 bg-white px-4 pr-11 text-sm text-gray-800 placeholder:text-gray-500 focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 pr-11 text-sm text-gray-800 placeholder:text-gray-500 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600/20"
                     required
                   />
                   <button
@@ -154,13 +117,13 @@ export default function LoginForm() {
                 </div>
               </div>
 
-              <div data-animate className="pt-1">
+              <div className="pt-1">
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="inline-flex h-11 min-w-[170px] items-center justify-center rounded-full bg-gradient-to-r from-green-600 to-green-700 px-6 text-xs font-bold tracking-[0.14em] text-white transition-all hover:from-green-700 hover:to-green-800 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="inline-flex h-11 min-w-[170px] items-center justify-center rounded-lg bg-green-700 px-6 text-sm font-semibold text-white transition-all hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  {isLoading ? "MEMPROSES..." : "MASUK"}
+                  {isLoading ? "Memproses..." : "Masuk"}
                 </button>
               </div>
             </form>
@@ -168,16 +131,10 @@ export default function LoginForm() {
         </section>
 
         <section
-          ref={rightPanelRef}
-          className="relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-green-600 via-green-600 to-emerald-500 px-6 py-10 text-white sm:px-10"
+          className="relative flex items-center justify-center overflow-hidden bg-green-700 px-6 py-10 text-white sm:px-10"
         >
-          <div className="absolute inset-0 opacity-25">
-            <div className="absolute -left-24 -top-16 h-56 w-56 rounded-full bg-white/25 blur-2xl" />
-            <div className="absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-emerald-200/20 blur-2xl" />
-          </div>
-
           <div className="relative z-10 max-w-sm text-center">
-            <div className="mx-auto mb-4 h-16 w-16 rounded-2xl bg-white/15 p-2.5 backdrop-blur-sm">
+            <div className="mx-auto mb-4 h-16 w-16 rounded-xl bg-white p-2">
               <div className="relative h-full w-full">
                 <Image
                   src="/logo.png"
@@ -192,7 +149,6 @@ export default function LoginForm() {
 
             <h2
               className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" }}
             >
               SPL Tunas Esta
             </h2>
@@ -203,9 +159,9 @@ export default function LoginForm() {
 
             <a
               href="/register"
-              className="inline-flex h-11 min-w-[180px] items-center justify-center rounded-full border border-white/90 px-6 text-xs font-bold tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-green-700"
+              className="inline-flex h-11 min-w-[180px] items-center justify-center rounded-lg border border-white/90 px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-green-700"
             >
-              DAFTAR AKUN
+              Daftar akun
             </a>
           </div>
         </section>

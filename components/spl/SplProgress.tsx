@@ -39,13 +39,13 @@ export default function SplProgress({
   return (
     <div className={`w-full ${className}`}>
       {/* ── Stepper Bar ── */}
-      <div className="relative flex items-center justify-between w-full">
+      <div className="relative flex items-start justify-between w-full">
         {/* Garis latar belakang */}
-        <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-1 bg-gray-200 z-0 rounded-full" />
+        <div className={`absolute ${compact ? "top-3" : "top-3.5"} left-0 right-0 -translate-y-1/2 h-1 bg-gray-200 z-0 rounded-full`} />
 
         {/* Garis progress hijau aktif */}
         <div
-          className="absolute top-1/2 left-0 -translate-y-1/2 h-1 bg-green-500 z-0 transition-all duration-300 rounded-full"
+          className={`absolute ${compact ? "top-3" : "top-3.5"} left-0 -translate-y-1/2 h-1 bg-green-700 z-0 transition-all duration-300 rounded-full`}
           style={{
             width: info.isCompleted
               ? "100%"
@@ -67,7 +67,7 @@ export default function SplProgress({
           let icon = <span className="text-xs font-semibold">{idx + 1}</span>
 
           if (isDone) {
-            circleClasses = "bg-green-600 border-green-600 text-white shadow-sm"
+            circleClasses = "bg-green-700 border-green-600 text-white shadow-sm"
             icon = (
               <svg className="w-3.5 h-3.5 stroke-current stroke-2 fill-none" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -83,7 +83,7 @@ export default function SplProgress({
           } else if (isCurrent) {
             if (info.needsRealization) {
               circleClasses =
-                "bg-blue-600 border-blue-600 text-white ring-4 ring-blue-100 animate-pulse shadow-sm"
+                "bg-blue-600 border-blue-600 text-white ring-4 ring-blue-100 shadow-sm"
             } else if (info.needsSignature) {
               circleClasses =
                 "bg-amber-500 border-amber-500 text-white ring-4 ring-amber-100 shadow-sm"
@@ -100,7 +100,7 @@ export default function SplProgress({
             >
               <div
                 className={`flex items-center justify-center rounded-full border-2 transition-all duration-200 ${
-                  compact ? "w-6 h-6 text-[10px]" : "w-7 h-7 text-xs"
+                  compact ? "w-6 h-6 text-xs" : "w-7 h-7 text-xs"
                 } ${circleClasses}`}
                 title={`${step.label} (${stepSublabels[idx]})`}
               >
@@ -110,7 +110,7 @@ export default function SplProgress({
               {!compact && (
                 <div className="mt-1.5 text-center">
                   <p
-                    className={`text-[11px] font-medium leading-tight whitespace-nowrap ${
+                    className={`text-xs font-medium leading-tight whitespace-nowrap ${
                       isCurrent
                         ? "text-blue-700 font-bold"
                         : isDone
@@ -124,7 +124,7 @@ export default function SplProgress({
                   </p>
                   {idx > 0 && idx < 4 && (
                     <p
-                      className="text-[9px] text-gray-500 max-w-[70px] truncate"
+                      className="text-[11px] text-gray-500 max-w-[70px] truncate"
                       title={stepSublabels[idx]}
                     >
                       {stepSublabels[idx]}
@@ -159,18 +159,18 @@ export default function SplProgress({
             </div>
 
             {info.waitedPerson && (
-              <span className="text-[11px] text-gray-500 font-normal">
+              <span className="text-xs text-gray-500 font-normal">
                 Menunggu: <strong className="text-gray-800">{info.waitedPerson}</strong>
               </span>
             )}
           </div>
 
-          <p className="text-[11px] leading-relaxed text-gray-600">
+          <p className="text-xs leading-relaxed text-gray-600">
             {info.description}
           </p>
 
           {!info.isCompleted && (
-            <div className="mt-1.5 pt-1.5 border-t border-black/5 flex items-center gap-1 text-[11px]">
+            <div className="mt-1.5 pt-1.5 border-t border-black/5 flex items-center gap-1 text-xs">
               <span className="font-semibold text-gray-700">Tindakan berikutnya:</span>
               <span
                 className={

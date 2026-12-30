@@ -8,6 +8,7 @@ import {
     XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts"
 import ManagerAttendancePanel from "@/components/dashboard/ManagerAttendancePanel"
+import Icon, { type IconName } from "@/components/ui/Icon"
 
 interface AnalyticsData {
     monthlyTrend: { month: string; count: number }[]
@@ -22,7 +23,7 @@ interface AnalyticsData {
     }
 }
 
-const DEPT_COLORS = ["#8b5cf6", "#6366f1", "#3b82f6", "#06b6d4", "#14b8a6"]
+const CHART_GREEN = "#15803d"
 
 export default function ManagerAnalytics() {
     const [data, setData] = useState<AnalyticsData | null>(null)
@@ -40,7 +41,7 @@ export default function ManagerAnalytics() {
         return (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[...Array(4)].map((_, i) => (
-                    <div key={i} className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 h-80 animate-pulse">
+                    <div key={i} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-80 animate-pulse">
                         <div className="h-4 bg-gray-200 rounded w-1/3 mb-6" />
                         <div className="h-full bg-gray-100 rounded-xl" />
                     </div>
@@ -51,7 +52,7 @@ export default function ManagerAnalytics() {
 
     if (!data) {
         return (
-            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 text-center text-gray-500">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center text-gray-500">
                 Gagal memuat data analytics.
             </div>
         )
@@ -64,10 +65,10 @@ export default function ManagerAnalytics() {
         <div className="space-y-6">
             {/* ── Summary Cards ────────────────────────────────────────────── */}
             <div id="manager-stats" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <SummaryCard icon="📊" label="Total SPL" value={summary.totalSpl} accent="purple" />
-                <SummaryCard icon="👥" label="Karyawan Lembur" value={summary.totalEmployees} accent="blue" />
-                <SummaryCard icon="⏱️" label="Rata-rata Jam" value={`${summary.avgHours} jam`} accent="green" />
-                <SummaryCard icon="⏳" label="SPL Pending" value={summary.pendingSpl} accent="amber" />
+                <SummaryCard icon="chart" label="Total SPL" value={summary.totalSpl} />
+                <SummaryCard icon="users" label="Karyawan Lembur" value={summary.totalEmployees} />
+                <SummaryCard icon="clock" label="Rata-rata Jam" value={`${summary.avgHours} jam`} />
+                <SummaryCard icon="inbox" label="SPL Pending" value={summary.pendingSpl} />
             </div>
 
             <div id="manager-attendance">
@@ -81,28 +82,23 @@ export default function ManagerAnalytics() {
                     <ChartCard title="Tren SPL Bulanan" subtitle="12 bulan terakhir">
                         <ResponsiveContainer width="100%" height={260}>
                             <AreaChart data={monthlyTrend} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                                <defs>
-                                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3} />
-                                        <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
-                                    </linearGradient>
-                                </defs>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                                <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
-                                <YAxis tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} allowDecimals={false} />
+                                <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} />
+                                <YAxis tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} allowDecimals={false} />
                                 <Tooltip
-                                    contentStyle={{ borderRadius: 12, border: "1px solid #e5e7eb", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
+                                    contentStyle={{ borderRadius: 8, border: "1px solid #e5e7eb", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
                                     labelStyle={{ fontWeight: 600, color: "#111827" }}
                                 />
                                 <Area
                                     type="monotone"
                                     dataKey="count"
                                     name="Jumlah SPL"
-                                    stroke="#8b5cf6"
-                                    strokeWidth={2.5}
-                                    fill="url(#areaGrad)"
-                                    dot={{ r: 3, fill: "#8b5cf6", strokeWidth: 0 }}
-                                    activeDot={{ r: 5, fill: "#7c3aed", stroke: "#fff", strokeWidth: 2 }}
+                                    stroke={CHART_GREEN}
+                                    strokeWidth={2}
+                                    fill={CHART_GREEN}
+                                    fillOpacity={0.1}
+                                    dot={{ r: 3, fill: CHART_GREEN, strokeWidth: 0 }}
+                                    activeDot={{ r: 5, fill: CHART_GREEN, stroke: "#fff", strokeWidth: 2 }}
                                 />
                             </AreaChart>
                         </ResponsiveContainer>
@@ -130,7 +126,7 @@ export default function ManagerAnalytics() {
                                         ))}
                                     </Pie>
                                     <Tooltip
-                                        contentStyle={{ borderRadius: 12, border: "1px solid #e5e7eb", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
+                                        contentStyle={{ borderRadius: 8, border: "1px solid #e5e7eb", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
                                         formatter={(value: any) => [`${value} SPL`, ""]}
                                     />
                                 </PieChart>
@@ -159,7 +155,7 @@ export default function ManagerAnalytics() {
                         <ResponsiveContainer width="100%" height={260}>
                             <BarChart data={topDepartments} layout="vertical" margin={{ top: 5, right: 20, left: 5, bottom: 5 }}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" horizontal={false} />
-                                <XAxis type="number" tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} allowDecimals={false} />
+                                <XAxis type="number" tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} allowDecimals={false} />
                                 <YAxis
                                     type="category"
                                     dataKey="name"
@@ -169,14 +165,10 @@ export default function ManagerAnalytics() {
                                     width={100}
                                 />
                                 <Tooltip
-                                    contentStyle={{ borderRadius: 12, border: "1px solid #e5e7eb", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
+                                    contentStyle={{ borderRadius: 8, border: "1px solid #e5e7eb", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
                                     formatter={(value: any) => [`${value} SPL`, "Jumlah"]}
                                 />
-                                <Bar dataKey="count" name="Jumlah SPL" radius={[0, 6, 6, 0]} barSize={24}>
-                                    {topDepartments.map((_, idx) => (
-                                        <Cell key={idx} fill={DEPT_COLORS[idx % DEPT_COLORS.length]} />
-                                    ))}
-                                </Bar>
+                                <Bar dataKey="count" name="Jumlah SPL" radius={[0, 4, 4, 0]} barSize={24} fill={CHART_GREEN} />
                             </BarChart>
                         </ResponsiveContainer>
                     </ChartCard>
@@ -187,21 +179,15 @@ export default function ManagerAnalytics() {
                     <ChartCard title="Jam Lembur Harian" subtitle="7 hari terakhir">
                         <ResponsiveContainer width="100%" height={260}>
                             <BarChart data={dailyOvertime} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                                <defs>
-                                    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stopColor="#22c55e" />
-                                        <stop offset="100%" stopColor="#16a34a" />
-                                    </linearGradient>
-                                </defs>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                                <XAxis dataKey="day" tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
-                                <YAxis tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
+                                <XAxis dataKey="day" tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} />
+                                <YAxis tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} />
                                 <Tooltip
-                                    contentStyle={{ borderRadius: 12, border: "1px solid #e5e7eb", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
+                                    contentStyle={{ borderRadius: 8, border: "1px solid #e5e7eb", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
                                     formatter={(value: any) => [`${value} jam`, "Total Lembur"]}
                                     labelStyle={{ fontWeight: 600, color: "#111827" }}
                                 />
-                                <Bar dataKey="hours" name="Jam Lembur" fill="url(#barGrad)" radius={[6, 6, 0, 0]} barSize={32} />
+                                <Bar dataKey="hours" name="Jam Lembur" fill={CHART_GREEN} radius={[4, 4, 0, 0]} barSize={32} />
                             </BarChart>
                         </ResponsiveContainer>
                     </ChartCard>
@@ -217,28 +203,18 @@ function SummaryCard({
     icon,
     label,
     value,
-    accent,
 }: {
-    icon: string
+    icon: IconName
     label: string
     value: string | number
-    accent: "purple" | "blue" | "green" | "amber"
 }) {
-    const accentColors = {
-        purple: { bg: "bg-purple-50", ring: "ring-purple-100", icon: "bg-purple-100", text: "text-purple-700" },
-        blue: { bg: "bg-blue-50", ring: "ring-blue-100", icon: "bg-blue-100", text: "text-blue-700" },
-        green: { bg: "bg-green-50", ring: "ring-green-100", icon: "bg-green-100", text: "text-green-700" },
-        amber: { bg: "bg-amber-50", ring: "ring-amber-100", icon: "bg-amber-100", text: "text-amber-700" },
-    }
-    const c = accentColors[accent]
-
     return (
-        <div className={`${c.bg} rounded-2xl p-5 ring-1 ${c.ring} transition-all hover:shadow-md`}>
-            <div className={`w-10 h-10 ${c.icon} rounded-xl flex items-center justify-center mb-3`}>
-                <span className="text-lg">{icon}</span>
+        <div className="bg-white rounded-xl p-5 border border-gray-200">
+            <div className="w-10 h-10 bg-green-50 text-green-700 rounded-lg flex items-center justify-center mb-3">
+                <Icon name={icon} />
             </div>
-            <div className={`text-2xl font-bold ${c.text}`}>{value}</div>
-            <div className="text-sm text-gray-500 mt-0.5">{label}</div>
+            <div className="text-2xl font-bold tabular-nums text-gray-900">{value}</div>
+            <div className="text-sm text-gray-600 mt-0.5">{label}</div>
         </div>
     )
 }
@@ -253,7 +229,7 @@ function ChartCard({
     children: React.ReactNode
 }) {
     return (
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
             <div className="mb-4">
                 <h3 className="text-base font-bold text-gray-900">{title}</h3>
                 <p className="text-xs text-gray-500">{subtitle}</p>

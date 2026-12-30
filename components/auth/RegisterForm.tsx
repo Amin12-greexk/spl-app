@@ -187,21 +187,16 @@ export default function RegisterForm() {
 
   return (
     <div
-      className={`w-full max-w-6xl overflow-hidden rounded-[22px] border border-green-100 bg-white shadow-[0_16px_46px_rgba(21,128,61,0.16)] ${hasError ? "motion-safe:animate-shake" : ""}`}
+      className={`w-full max-w-6xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm ${hasError ? "motion-safe:animate-shake" : ""}`}
     >
       <div className="grid min-h-[640px] grid-cols-1 lg:grid-cols-2">
-        <section className="relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-green-600 via-green-600 to-emerald-500 px-6 py-10 text-white sm:px-10 lg:px-12">
-          <div className="absolute inset-0 opacity-25">
-            <div className="absolute -left-24 -top-16 h-56 w-56 rounded-full bg-white/25 blur-2xl" />
-            <div className="absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-emerald-200/20 blur-2xl" />
-          </div>
-
+        <section className="relative flex items-center justify-center overflow-hidden bg-green-700 px-6 py-10 text-white sm:px-10 lg:px-12">
           <div className="relative z-10 w-full max-w-sm text-center lg:text-left">
-            <p className="mb-3 inline-flex rounded-full border border-white/35 bg-white/10 px-3 py-1 text-xs font-semibold tracking-[0.06em] text-white/95">
-              SPL TUNAS ESTA INDONESIA
+            <p className="mb-3 text-sm font-medium text-white/90">
+              SPL Tunas Esta Indonesia
             </p>
 
-            <div className="mx-auto mb-4 h-16 w-16 rounded-2xl bg-white/15 p-2.5 backdrop-blur-sm lg:mx-0">
+            <div className="mx-auto mb-4 h-16 w-16 rounded-xl bg-white p-2 lg:mx-0">
               <div className="relative h-full w-full">
                 <Image
                   src="/logo.png"
@@ -239,14 +234,14 @@ export default function RegisterForm() {
 
             <a
               href="/login"
-              className="mt-7 inline-flex h-11 min-w-[190px] items-center justify-center rounded-full border border-white/90 px-6 text-xs font-bold tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-green-700"
+              className="mt-7 inline-flex h-11 min-w-[190px] items-center justify-center rounded-lg border border-white/90 px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-green-700"
             >
-              MASUK AKUN
+              Masuk ke akun
             </a>
           </div>
         </section>
 
-        <section className="bg-[#f8faf8] px-6 py-8 sm:px-10 lg:px-12">
+        <section className="px-6 py-8 sm:px-10 lg:px-12">
           <div className="mx-auto w-full max-w-xl lg:max-h-[82vh] lg:overflow-y-auto lg:pr-2">
             <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
               Form Registrasi
@@ -387,7 +382,7 @@ export default function RegisterForm() {
                                     index === 0
                                       ? "bg-green-100 font-medium text-green-800"
                                       : index === supervisorInfo.approvalFlow.length - 1
-                                      ? "bg-purple-100 font-medium text-purple-800"
+                                      ? "bg-green-100 font-medium text-green-800"
                                       : "bg-blue-100 text-blue-800"
                                   }`}
                                 >
@@ -512,7 +507,7 @@ export default function RegisterForm() {
 
               <Button
                 type="submit"
-                className="w-full rounded-full bg-gradient-to-r from-green-600 to-green-700 px-4 py-3 font-medium text-white shadow-lg transition-all duration-200 hover:from-green-700 hover:to-green-800 hover:shadow-xl"
+                className="w-full rounded-lg bg-green-700 px-4 py-3 font-medium text-white shadow-sm transition-all duration-200 hover:bg-green-800"
                 disabled={isLoading}
               >
                 {isLoading ? (
@@ -545,7 +540,7 @@ export default function RegisterForm() {
               <p className="mb-3 text-sm text-gray-600">Sudah memiliki akun?</p>
               <a
                 href="/login"
-                className="inline-flex h-11 w-full items-center justify-center rounded-xl border-2 border-green-600 px-4 text-sm font-medium text-green-600 transition-micro hover:bg-green-50 motion-safe:hover:scale-[1.01]"
+                className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-green-700 px-4 text-sm font-medium text-green-700 transition-micro hover:bg-green-50"
               >
                 Masuk ke Akun
               </a>

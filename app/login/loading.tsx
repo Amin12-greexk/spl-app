@@ -1,7 +1,7 @@
 export default function LoginLoading() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-100 flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <div className="w-full max-w-md bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl p-8 animate-pulse">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+      <div className="w-full max-w-md bg-white/80 rounded-xl shadow-sm p-8 animate-pulse">
         {/* Logo placeholder */}
         <div className="flex justify-center mb-6">
           <div className="w-16 h-16 bg-green-200/60 rounded-full"></div>

@@ -242,7 +242,7 @@ export default function SecurityScheduleGeneratorPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 p-6 text-white shadow-xl">
+      <div className="rounded-xl bg-green-700 p-6 text-white shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h1 className="text-2xl font-bold sm:text-3xl">
@@ -289,7 +289,7 @@ export default function SecurityScheduleGeneratorPage() {
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-semibold uppercase text-gray-500">
+              <div className="text-xs font-medium text-gray-600">
                 Anggota Rotasi
               </div>
               <div className="mt-2 text-2xl font-bold text-gray-900">
@@ -297,7 +297,7 @@ export default function SecurityScheduleGeneratorPage() {
               </div>
             </div>
             <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-semibold uppercase text-gray-500">
+              <div className="text-xs font-medium text-gray-600">
                 Tanggal
               </div>
               <div className="mt-2 text-2xl font-bold text-gray-900">
@@ -305,7 +305,7 @@ export default function SecurityScheduleGeneratorPage() {
               </div>
             </div>
             <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-semibold uppercase text-gray-500">
+              <div className="text-xs font-medium text-gray-600">
                 Libur Nasional
               </div>
               <div className="mt-2 text-2xl font-bold text-gray-900">
@@ -313,7 +313,7 @@ export default function SecurityScheduleGeneratorPage() {
               </div>
             </div>
             <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-semibold uppercase text-gray-500">
+              <div className="text-xs font-medium text-gray-600">
                 Akan Berubah
               </div>
               <div className="mt-2 text-2xl font-bold text-gray-900">
@@ -476,7 +476,7 @@ export default function SecurityScheduleGeneratorPage() {
                   exportingPdf ||
                   payload.missingRules.length > 0
                 }
-                className="w-full rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto"
+                className="w-full rounded-lg bg-green-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto"
               >
                 {saving ? "Menyimpan..." : "Simpan Jadwal"}
               </button>

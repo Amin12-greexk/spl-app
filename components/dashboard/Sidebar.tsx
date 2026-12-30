@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation"
 import { useState, useEffect, useCallback, useMemo } from "react"
 import { Role } from "@/types"
 import { useNotificationContext } from "@/components/notifications/Notificationprovider"
-import { useStaggerAnimation } from "@/hooks/useGSAP"
 
 interface SidebarProps {
   isOpen?: boolean
@@ -106,24 +105,6 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const [teamPendingCount, setTeamPendingCount] = useState(0)
   const [managerPendingCount, setManagerPendingCount] = useState(0)
   const { clearNotificationCount } = useNotificationContext()
-
-  // Stagger animation for menu items
-  const navRef = useStaggerAnimation<HTMLElement>({
-    stagger: 0.05,
-    duration: 0.4,
-    delay: 0.1,
-    direction: "left",
-    distance: 20,
-  })
-
-  const mobileNavRef = useStaggerAnimation<HTMLElement>({
-    stagger: 0.05,
-    duration: 0.4,
-    delay: 0.1,
-    direction: "left",
-    distance: 20,
-    trigger: isOpen,
-  })
 
   const refreshSidebarBadges = useCallback(async () => {
     if (!session?.user?.id || !userRole) return
@@ -582,23 +563,22 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       <Link
         key={item.href}
         href={item.href}
-        data-animate
         onClick={() => {
           handleBadgeClick(item.badgeKey)
           if (isMobile) {
             onClose?.()
           }
         }}
-        className={`flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-300 group relative transform motion-safe:hover:scale-[1.02] tour-${item.name
+        className={`flex items-center gap-3 rounded-lg px-4 py-3 transition-colors group relative tour-${item.name
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")} ${
           isActive
-            ? "bg-gradient-to-r from-green-600 to-green-700 text-white shadow-green-200 shadow-lg"
-            : "text-gray-600 hover:bg-green-50 hover:text-green-700 hover:shadow-sm"
+            ? "bg-green-700 text-white"
+            : "text-gray-600 hover:bg-green-50 hover:text-green-700"
         }`}
       >
         <div
-          className={`transition-transform duration-300 group-hover:scale-110 ${
+          className={`${
             isActive
               ? "text-white"
               : "text-gray-400 group-hover:text-green-600"
@@ -606,11 +586,11 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
         >
           {item.icon}
         </div>
-        <span className="font-medium text-sm transition-transform duration-300 group-hover:translate-x-1">
+        <span className="font-medium text-sm">
           {item.name}
         </span>
         {item.badge && (
-          <span className="ml-auto min-w-[20px] rounded-full bg-red-500 px-2 py-1 text-center text-xs text-white motion-safe:animate-pulse-subtle shadow-md">
+          <span className="ml-auto min-w-[20px] rounded-full bg-red-500 px-2 py-1 text-center text-xs text-white">
             {item.badge}
           </span>
         )}
@@ -628,8 +608,7 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
     return (
       <div
         key={group.id}
-        data-animate
-        className="rounded-2xl border border-gray-100 bg-gray-50/70 p-2"
+        className="rounded-xl border border-gray-100 bg-gray-50/70 p-2"
       >
         <button
           type="button"
@@ -640,14 +619,7 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
               : "text-gray-700 hover:bg-white"
           }`}
         >
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">
-              {group.label}
-            </p>
-            <p className="mt-1 text-sm font-semibold">
-              {group.items.length} menu
-            </p>
-          </div>
+          <span className="text-sm font-semibold">{group.label}</span>
           <svg
             className={`h-5 w-5 text-gray-400 transition-transform ${
               isExpanded ? "rotate-180" : ""
@@ -677,9 +649,9 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block fixed left-0 top-[76px] h-[calc(100vh-76px)] w-64 bg-white border-r border-gray-200 shadow-lg z-40">
+      <aside className="hidden lg:block fixed left-0 top-[76px] h-[calc(100vh-76px)] w-64 bg-white border-r border-gray-200 z-40">
         <div className="flex flex-col h-full">
-          <nav ref={navRef} className="flex-1 p-4 space-y-3 overflow-y-auto">
+          <nav className="flex-1 p-4 space-y-3 overflow-y-auto">
             {groupedNavItems.map((group) => renderNavGroup(group))}
           </nav>
         </div>
@@ -687,12 +659,12 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
 
       {/* Mobile Sidebar */}
       <aside
-        className={`lg:hidden fixed left-0 top-[76px] h-[calc(100vh-76px)] w-72 bg-white border-r border-gray-200 shadow-2xl z-50 transform motion-safe:transition-transform motion-safe:duration-300 ${isOpen ? "translate-x-0" : "-translate-x-full"
+        className={`lg:hidden fixed left-0 top-[76px] h-[calc(100vh-76px)] w-72 bg-white border-r border-gray-200 shadow-lg z-50 transform motion-safe:transition-transform motion-safe:duration-300 ${isOpen ? "translate-x-0" : "-translate-x-full"
           }`}
       >
         <div className="flex flex-col h-full">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-gradient-to-r from-green-50 to-green-100">
+          <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-gray-50">
             <h2 className="font-semibold text-green-900 text-sm">Menu Navigasi</h2>
             <button
               onClick={onClose}
@@ -705,7 +677,7 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
           </div>
 
           {/* Navigation */}
-          <nav ref={mobileNavRef} className="flex-1 p-4 space-y-3 overflow-y-auto">
+          <nav className="flex-1 p-4 space-y-3 overflow-y-auto">
             {groupedNavItems.map((group) => renderNavGroup(group, true))}
           </nav>
         </div>

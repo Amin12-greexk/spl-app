@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import Icon from "@/components/ui/Icon"
 
 const DISMISS_KEY_PREFIX = "announcement:late-submission:"
 
@@ -52,7 +53,7 @@ export default function LateSubmissionAnnouncement() {
   return (
     <div
       role="status"
-      className="relative rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50/60 p-5 pr-12 shadow-sm"
+      className="relative rounded-xl border border-orange-200 bg-orange-50 p-5 pr-12 shadow-sm"
     >
       <button
         type="button"
@@ -66,8 +67,8 @@ export default function LateSubmissionAnnouncement() {
       </button>
 
       <div className="flex items-start gap-3">
-        <div className="shrink-0 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-xl">
-          📢
+        <div className="shrink-0 flex h-10 w-10 items-center justify-center rounded-lg bg-orange-100 text-orange-700">
+          <Icon name="info" />
         </div>
         <div className="space-y-2 text-sm text-gray-700">
           <h2 className="text-base sm:text-lg font-bold text-gray-900">
@@ -84,13 +85,13 @@ export default function LateSubmissionAnnouncement() {
             </li>
             <li>Isi jam mulai &amp; selesai secara manual, alasan lembur, dan alasan keterlambatan (masing-masing minimal 20 karakter).</li>
             <li>Sistem akan mencocokkan jam pulang dengan data fingerprint. Jam pulang yang tidak sesuai akan ditolak.</li>
-            <li>SPL telat diberi label <strong>⏰ Telat</strong> dan tetap melalui persetujuan Supervisor, lalu Manager.</li>
+            <li>SPL telat diberi label <strong>Telat</strong> dan tetap melalui persetujuan Supervisor, lalu Manager.</li>
             <li>Lewat dari {maxDays} hari, SPL tidak dapat diajukan sendiri. Hubungi Super Admin.</li>
           </ul>
           <div className="pt-1">
             <Link
               href="/dashboard/staff/pengajuan"
-              className="inline-flex items-center rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
+              className="inline-flex items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-800 transition-colors"
             >
               Buat SPL Baru
             </Link>

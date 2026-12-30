@@ -109,7 +109,7 @@ function SplCard({
         <span
           className={`${
             isCompact
-              ? "px-2 py-0.5 text-[10px] font-semibold"
+              ? "px-2 py-0.5 text-xs font-semibold"
               : "px-2.5 py-1 text-xs font-bold"
           } rounded-md border ${statusInfo.badgeColor.bg} ${statusInfo.badgeColor.text} ${statusInfo.badgeColor.border} shadow-sm flex items-center gap-1.5 whitespace-nowrap`}
           title={statusInfo.description}
@@ -124,7 +124,7 @@ function SplCard({
           </span>
         </span>
         {!isCompact && (statusInfo.key.startsWith("PENDING") || statusInfo.needsRealization) && (
-          <span className="text-[10px] text-gray-500 italic max-w-[190px] text-right truncate">
+          <span className="text-xs text-gray-500 max-w-[190px] text-right truncate">
             {statusInfo.description}
           </span>
         )}
@@ -135,24 +135,24 @@ function SplCard({
   const isManualSource = spl.source === "MANUAL" || spl.isManualEntry
   const manualBadge = isManualSource ? (
     <span
-      className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-orange-50 text-orange-700 border-orange-200 cursor-help"
+      className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-orange-50 text-orange-700 border-orange-200 cursor-help"
       title="SPL ini diinput telat oleh IT melalui akun Super Admin karena melewati batas waktu pengajuan"
     >
-      ⚠️ Telat Input
+      Telat Input
     </span>
   ) : spl.isLate ? (
     <>
       <span
-        className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-orange-50 text-orange-700 border-orange-200 cursor-help"
+        className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-orange-50 text-orange-700 border-orange-200 cursor-help"
         title={`Diajukan sendiri oleh karyawan setelah tanggal lembur lewat.${
           spl.lateReason ? ` Alasan telat: ${spl.lateReason}` : ""
         }`}
       >
-        ⏰ Telat
+        Telat
       </span>
       {spl.lateFingerprintStatus === "UNVERIFIED" && (
         <span
-          className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-red-50 text-red-700 border-red-200 cursor-help"
+          className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-red-50 text-red-700 border-red-200 cursor-help"
           title="Data fingerprint pada tanggal lembur tidak ditemukan sehingga jam lembur belum bisa diverifikasi"
         >
           Fingerprint belum terverifikasi
@@ -161,31 +161,31 @@ function SplCard({
     </>
   ) : null
   const legacyBadge =spl.source === "LEGACY" ? (
-    <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-blue-50 text-blue-700 border-blue-200">
+    <span className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-blue-50 text-blue-700 border-blue-200">
       Data Lama
     </span>
   ) : null
   const expiredBadge = showExpiredBadge && isOvertimeExpired() ? (
-    <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-amber-50 text-amber-700 border-amber-200">
+    <span className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-amber-50 text-amber-700 border-amber-200">
       Kadaluarsa
     </span>
   ) : null
   const morningBadge = isMorningOvertime(spl) ? (
-    <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-orange-50 text-orange-700 border-orange-200">
+    <span className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-orange-50 text-orange-700 border-orange-200">
       Lembur Pagi
     </span>
   ) : null
   const autoBadge =
     spl.realizationSource === "AUTO_FINGER" ? (
       <span
-        className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-teal-50 text-teal-700 border-teal-200 cursor-help"
+        className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-teal-50 text-teal-700 border-teal-200 cursor-help"
         title="Realisasi terisi otomatis dari data fingerprint"
       >
-        🔘 Realisasi Fingerprint
+        Realisasi Fingerprint
       </span>
     ) : spl.inputMode === "AUTO" ? (
       <span
-        className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-teal-50 text-teal-700 border-teal-200 cursor-help"
+        className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-teal-50 text-teal-700 border-teal-200 cursor-help"
         title="Diajukan dengan mode otomatis; realisasi menunggu data fingerprint"
       >
         Otomatis
@@ -202,19 +202,19 @@ function SplCard({
     return (
       <div
         onClick={onClick}
-        className="bg-white rounded-lg shadow-sm border border-gray-200 p-2.5 sm:p-3 hover:shadow-md hover:border-green-300 transition-all cursor-pointer group flex flex-col justify-between"
+        className="bg-white rounded-lg shadow-sm border border-gray-200 p-2.5 sm:p-3 hover:border-green-300 transition-all cursor-pointer group flex flex-col justify-between"
       >
         <div>
           {/* Header Baris 1: Nama Pemohon & Badge Status */}
-          <div className="flex items-start justify-between gap-2 mb-1.5">
-            <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-start justify-between gap-2 mb-1.5">
+            <div className="min-w-[7rem] flex-1">
               <h3
                 className="text-xs font-bold text-gray-900 truncate group-hover:text-green-600 transition-colors"
                 title={spl.requester.name}
               >
                 {spl.requester.name}
               </h3>
-              <p className="text-[10px] text-gray-500 truncate">
+              <p className="text-xs text-gray-500 truncate">
                 {requesterDepartmentName}
               </p>
             </div>
@@ -235,32 +235,32 @@ function SplCard({
           )}
 
           {/* Info Waktu, Total Jam & Alasan */}
-          <div className="space-y-1 text-[10px]">
+          <div className="space-y-1 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-gray-500">📅</span>
-              <span className="font-medium text-gray-900 text-[10px]">
+              <span className="text-gray-500">Tanggal</span>
+              <span className="font-medium text-gray-900 text-xs">
                 {format(new Date(spl.date), "dd/MM/yy")}
               </span>
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-gray-500">⏰</span>
-              <span className="font-medium text-gray-900 text-[10px]">
+              <span className="text-gray-500">Jam</span>
+              <span className="font-medium text-gray-900 text-xs">
                 {spl.startTime} - {spl.endTime}
               </span>
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-gray-500">⏱️</span>
-              <span className="font-semibold text-green-600 text-[10px]">
+              <span className="text-gray-500">Durasi</span>
+              <span className="font-semibold text-green-600 text-xs">
                 {displayHoursText}
               </span>
             </div>
 
             {/* Atasan spesifik jika relevan (mis. untuk antrean Super Admin di GA) */}
             {supervisorDisplayName && supervisorDisplayName !== "Atasan" && (
-              <div className="flex items-center justify-between text-gray-500 text-[10px] pt-0.5">
-                <span>👤 Atasan:</span>
+              <div className="flex items-center justify-between text-gray-500 text-xs pt-0.5">
+                <span>Atasan</span>
                 <span
                   className="font-medium text-gray-700 truncate max-w-[120px]"
                   title={supervisorDisplayName}
@@ -273,8 +273,8 @@ function SplCard({
             {realizationRange() && (
               <div className="pt-1 mt-1 border-t border-gray-100">
                 <div className="flex items-center justify-between">
-                  <span className="text-gray-500 text-[9px]">Realisasi:</span>
-                  <span className="text-gray-900 text-[9px] font-medium">
+                  <span className="text-gray-500 text-xs">Realisasi</span>
+                  <span className="text-gray-900 text-xs font-medium">
                     {realizationRange()}
                   </span>
                 </div>
@@ -283,7 +283,7 @@ function SplCard({
 
             <div className="pt-1 mt-1 border-t border-gray-100">
               <p
-                className="text-gray-900 text-[10px] line-clamp-2 leading-tight"
+                className="text-gray-900 text-xs line-clamp-2 leading-tight"
                 title={spl.reason}
               >
                 {spl.reason}
@@ -307,12 +307,12 @@ function SplCard({
                   e.stopPropagation()
                   onDelete(spl.id)
                 }}
-                className="px-2 py-1 text-[10px] font-medium text-red-600 bg-red-50 rounded hover:bg-red-100 transition-colors border border-red-200"
+                className="px-2 py-1 text-xs font-medium text-red-600 bg-red-50 rounded hover:bg-red-100 transition-colors border border-red-200"
               >
-                🗑 Hapus
+                Hapus
               </button>
             )}
-          <span className="text-[9px] text-gray-400 group-hover:text-green-600 transition-colors flex-1 text-center">
+          <span className="text-xs text-gray-400 group-hover:text-green-600 transition-colors flex-1 text-center">
             Klik untuk detail
           </span>
         </div>
@@ -327,7 +327,7 @@ function SplCard({
     )
 
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 hover-lift glow-green text-gray-900">
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 text-gray-900">
         <div className="flex items-start justify-between gap-2 mb-2">
           <div className="min-w-0 flex-1">
             <h3
@@ -454,7 +454,7 @@ function SplCard({
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                ✓ Disetujui {spl.supervisor?.role === "GA" ? "GA" : spl.supervisor?.role === "SUPER_ADMIN" ? "Super Admin" : "Kepala Dept"}
+                Disetujui {spl.supervisor?.role === "GA" ? "GA" : spl.supervisor?.role === "SUPER_ADMIN" ? "Super Admin" : "Kepala Dept"}
               </p>
             </div>
           )}
@@ -492,17 +492,17 @@ function SplCard({
                   {onApprove && (
                     <button
                       onClick={() => onApprove(spl.id)}
-                      className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-green-600 rounded hover:bg-green-700 transition-micro motion-safe:hover:scale-[1.02] shadow-sm hover:shadow-md"
+                      className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-green-700 rounded hover:bg-green-800 transition-micro shadow-sm"
                     >
-                      ✓ Setujui
+                      Setujui
                     </button>
                   )}
                   {onReject && (
                     <button
                       onClick={() => onReject(spl.id)}
-                      className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-red-600 rounded hover:bg-red-700 transition-micro motion-safe:hover:scale-[1.02] shadow-sm hover:shadow-md"
+                      className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-red-600 rounded hover:bg-red-700 transition-micro shadow-sm"
                     >
-                      ✕ Tolak
+                      Tolak
                     </button>
                   )}
                 </>
@@ -518,17 +518,17 @@ function SplCard({
                   {onApprove && (
                     <button
                       onClick={() => onApprove(spl.id)}
-                      className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-green-600 rounded hover:bg-green-700 transition-micro motion-safe:hover:scale-[1.02] shadow-sm hover:shadow-md"
+                      className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-green-700 rounded hover:bg-green-800 transition-micro shadow-sm"
                     >
-                      ✓ Setujui
+                      Setujui
                     </button>
                   )}
                   {onReject && (
                     <button
                       onClick={() => onReject(spl.id)}
-                      className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-red-600 rounded hover:bg-red-700 transition-micro motion-safe:hover:scale-[1.02] shadow-sm hover:shadow-md"
+                      className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-red-600 rounded hover:bg-red-700 transition-micro shadow-sm"
                     >
-                      ✕ Tolak
+                      Tolak
                     </button>
                   )}
                 </>
@@ -544,9 +544,9 @@ function SplCard({
               onDelete && (
                 <button
                   onClick={() => onDelete(spl.id)}
-                  className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-red-600 rounded hover:bg-red-700 transition-micro motion-safe:hover:scale-[1.02] shadow-sm hover:shadow-md"
+                  className="flex-1 px-3 py-1.5 text-xs font-medium text-white bg-red-600 rounded hover:bg-red-700 transition-micro shadow-sm"
                 >
-                  🗑 Hapus
+                  Hapus
                 </button>
               )}
           </div>
@@ -557,7 +557,7 @@ function SplCard({
 
   // Full version for detailed view
   return (
-    <div className="bg-white rounded-lg shadow border border-gray-200 p-4 hover-lift glow-green text-gray-900">
+    <div className="bg-white rounded-lg shadow border border-gray-200 p-4 text-gray-900">
       <div className="flex items-start justify-between gap-2 mb-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-semibold text-gray-900 truncate">
@@ -582,27 +582,27 @@ function SplCard({
 
       <div className="space-y-2 mb-4">
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-gray-500">📅 Tanggal:</span>
+          <span className="text-gray-500">Tanggal:</span>
           <span className="font-medium">
             {format(new Date(spl.date), "dd MMMM yyyy", { locale: id })}
           </span>
         </div>
 
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-gray-500">⏰ Waktu:</span>
+          <span className="text-gray-500">Waktu:</span>
           <span className="font-medium">
             {spl.startTime} - {spl.endTime}
           </span>
         </div>
 
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-gray-500">⏱️ Total Jam:</span>
+          <span className="text-gray-500">Total Jam:</span>
           <span className="font-medium">{displayHoursText}</span>
         </div>
 
         {spl.projectName && (
           <div className="flex items-center gap-2 text-sm">
-            <span className="text-gray-500">📁 Proyek:</span>
+            <span className="text-gray-500">Proyek:</span>
             <span className="font-medium">{spl.projectName}</span>
           </div>
         )}
@@ -748,7 +748,7 @@ function SplCard({
           {onView && (
             <button
               onClick={() => onView(spl.id)}
-              className="px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 rounded-md hover:bg-blue-100 transition-micro motion-safe:hover:scale-[1.02]"
+              className="px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 rounded-md hover:bg-blue-100 transition-micro"
             >
               Lihat Detail
             </button>
@@ -764,7 +764,7 @@ function SplCard({
             onDelete && (
               <button
                 onClick={() => onDelete(spl.id)}
-                className="px-4 py-2 text-sm font-medium text-red-700 bg-red-50 rounded-md hover:bg-red-100 transition-micro motion-safe:hover:scale-[1.02]"
+                className="px-4 py-2 text-sm font-medium text-red-700 bg-red-50 rounded-md hover:bg-red-100 transition-micro"
               >
                 Hapus
               </button>
@@ -776,7 +776,7 @@ function SplCard({
                 {onApprove && (
                   <button
                     onClick={() => onApprove(spl.id)}
-                    className="px-4 py-2 text-sm font-medium text-green-700 bg-green-50 rounded-md hover:bg-green-100 transition-micro motion-safe:hover:scale-[1.02] shadow-sm hover:shadow-md"
+                    className="px-4 py-2 text-sm font-medium text-green-700 bg-green-50 rounded-md hover:bg-green-100 transition-micro shadow-sm"
                   >
                     Setujui
                   </button>
@@ -784,7 +784,7 @@ function SplCard({
                 {onReject && (
                   <button
                     onClick={() => onReject(spl.id)}
-                    className="px-4 py-2 text-sm font-medium text-red-700 bg-red-50 rounded-md hover:bg-red-100 transition-micro motion-safe:hover:scale-[1.02] shadow-sm hover:shadow-md"
+                    className="px-4 py-2 text-sm font-medium text-red-700 bg-red-50 rounded-md hover:bg-red-100 transition-micro shadow-sm"
                   >
                     Tolak
                   </button>

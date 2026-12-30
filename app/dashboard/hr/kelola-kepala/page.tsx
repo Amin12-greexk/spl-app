@@ -153,7 +153,7 @@ export default function ManageDepartmentHeadPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-6 text-white shadow-xl">
+      <div className="bg-green-700 rounded-xl p-6 text-white shadow-sm">
         <div className="flex items-center space-x-4">
           <div className="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
             <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -164,7 +164,7 @@ export default function ManageDepartmentHeadPage() {
             <h1 className="text-2xl sm:text-3xl font-bold mb-2">
               Kelola Kepala Departemen
             </h1>
-            <p className="text-blue-100">
+            <p className="text-green-100">
               Assign atau unassign staff sebagai Kepala Departemen
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function ManageDepartmentHeadPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Nama, email, atau PIN..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
             />
           </div>
 
@@ -194,7 +194,7 @@ export default function ManageDepartmentHeadPage() {
             <select
               value={filterDepartment}
               onChange={(e) => setFilterDepartment(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-green-500 focus:border-green-500"
             >
               <option value="ALL">Semua Departemen</option>
               {departments.map(dept => (
@@ -222,7 +222,7 @@ export default function ManageDepartmentHeadPage() {
                     <h4 className="font-semibold text-gray-900 truncate">{user.name}</h4>
                     <p className="text-sm text-gray-600 truncate">{user.email}</p>
                   </div>
-                  <span className="ml-2 px-2 py-1 bg-green-600 text-white text-xs font-semibold rounded-full flex-shrink-0">
+                  <span className="ml-2 px-2 py-1 bg-green-700 text-white text-xs font-semibold rounded-full flex-shrink-0">
                     Kepala
                   </span>
                 </div>

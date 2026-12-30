@@ -306,7 +306,7 @@ export default function ManagerAttendancePanel() {
   const presentCount = onTimeUsers.length + lateUsers.length
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5">
         <div>
           <h3 className="text-base font-bold text-gray-900">
@@ -327,7 +327,7 @@ export default function ManagerAttendancePanel() {
             type="button"
             onClick={() => fetchAttendanceOverview(false)}
             disabled={isRefreshing || isLoading}
-            className="inline-flex items-center rounded-lg bg-green-600 px-3 py-2 text-xs font-medium text-white hover:bg-green-700 disabled:opacity-60"
+            className="inline-flex items-center rounded-lg bg-green-700 px-3 py-2 text-xs font-medium text-white hover:bg-green-800 disabled:opacity-60"
           >
             {isRefreshing ? "Memuat..." : "Refresh"}
           </button>
@@ -335,29 +335,29 @@ export default function ManagerAttendancePanel() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
-        <div className="rounded-xl bg-blue-50 border border-blue-100 p-3">
-          <p className="text-[11px] text-blue-700">Tanggal</p>
-          <p className="text-sm font-semibold text-blue-900">{selectedDate}</p>
+        <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
+          <p className="text-xs text-slate-600">Tanggal</p>
+          <p className="text-sm font-semibold text-slate-900">{selectedDate}</p>
         </div>
         <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
-          <p className="text-[11px] text-slate-600">Staff Diproses</p>
+          <p className="text-xs text-slate-600">Staff Diproses</p>
           <p className="text-sm font-semibold text-slate-900">{processedCount}</p>
         </div>
         <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-3">
-          <p className="text-[11px] text-emerald-700">Datang Pagi/Tepat</p>
+          <p className="text-xs text-emerald-700">Datang Pagi/Tepat</p>
           <p className="text-sm font-semibold text-emerald-900">{onTimeUsers.length}</p>
         </div>
         <div className="rounded-xl bg-amber-50 border border-amber-100 p-3">
-          <p className="text-[11px] text-amber-700">Terlambat</p>
+          <p className="text-xs text-amber-700">Terlambat</p>
           <p className="text-sm font-semibold text-amber-900">{lateUsers.length}</p>
         </div>
         <div className="rounded-xl bg-rose-50 border border-rose-100 p-3">
-          <p className="text-[11px] text-rose-700">Belum Scan</p>
+          <p className="text-xs text-rose-700">Belum Scan</p>
           <p className="text-sm font-semibold text-rose-900">{absentUsers.length}</p>
         </div>
-        <div className="rounded-xl bg-purple-50 border border-purple-100 p-3">
-          <p className="text-[11px] text-purple-700">Rata-rata Masuk</p>
-          <p className="text-sm font-semibold text-purple-900">
+        <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
+          <p className="text-xs text-slate-600">Rata-rata Masuk</p>
+          <p className="text-sm font-semibold text-slate-900">
             {presentCount > 0 ? averageCheckIn : "-"}
           </p>
         </div>
@@ -385,7 +385,7 @@ export default function ManagerAttendancePanel() {
           onClick={() => setActiveTab("onTime")}
           className={`px-3 py-1.5 text-xs font-medium rounded-lg border ${
             activeTab === "onTime"
-              ? "bg-emerald-600 text-white border-emerald-600"
+              ? "bg-green-700 text-white border-green-700"
               : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
           }`}
         >

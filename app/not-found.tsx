@@ -5,9 +5,9 @@ import Image from "next/image"
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-green-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 sm:p-12 text-center border border-gray-100">
+        <div className="bg-white rounded-xl shadow-sm p-8 sm:p-12 text-center border border-gray-100">
           {/* Logo */}
           <div className="flex justify-center mb-6">
             <div className="relative w-20 h-20 sm:w-24 sm:h-24">
@@ -23,7 +23,7 @@ export default function NotFound() {
 
           {/* 404 Number */}
           <div className="mb-6">
-            <h1 className="text-8xl sm:text-9xl font-bold bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">
+            <h1 className="text-7xl font-bold text-green-700">
               404
             </h1>
           </div>
@@ -38,28 +38,11 @@ export default function NotFound() {
             </p>
           </div>
 
-          {/* Illustration */}
-          <div className="mb-8">
-            <svg
-              className="w-48 h-48 sm:w-64 sm:h-64 mx-auto text-green-600 opacity-20"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          </div>
-
           {/* Actions */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white font-semibold rounded-xl hover:from-green-700 hover:to-green-800 transition-all shadow-lg hover:shadow-xl"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-700 text-white font-semibold rounded-xl hover:bg-green-800 transition-all shadow-sm"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

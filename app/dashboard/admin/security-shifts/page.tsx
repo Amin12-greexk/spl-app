@@ -133,9 +133,9 @@ export default function SecurityShiftsPage() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-xl shadow-lg p-6 text-white">
+      <div className="bg-green-700 rounded-xl shadow-sm p-6 text-white">
         <h1 className="text-2xl font-bold">Shift Security Harian</h1>
-        <p className="text-blue-100 text-sm mt-1">
+        <p className="text-green-100 text-sm mt-1">
           Atur shift security per tanggal untuk validasi jam reguler
         </p>
         <div className="mt-3 p-3 bg-white/10 rounded-lg border border-white/20">
@@ -146,7 +146,7 @@ export default function SecurityShiftsPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-6 space-y-6">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-6">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Tanggal Shift <span className="text-red-500">*</span>
@@ -155,7 +155,7 @@ export default function SecurityShiftsPage() {
             type="date"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500"
           />
         </div>
 
@@ -179,7 +179,7 @@ export default function SecurityShiftsPage() {
                     value={user.shiftCode || ""}
                     onChange={(e) => handleShiftChange(user.id, e.target.value)}
                     disabled={savingUserId === user.id}
-                    className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                    className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500 disabled:opacity-60"
                   >
                     {SHIFT_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -232,7 +232,7 @@ export default function SecurityShiftsPage() {
                           handleShiftChange(user.id, e.target.value)
                         }
                         disabled={savingUserId === user.id}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500 disabled:opacity-60"
                       >
                         {SHIFT_OPTIONS.map((option) => (
                           <option key={option.value} value={option.value}>

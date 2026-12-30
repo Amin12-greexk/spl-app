@@ -13,6 +13,7 @@ import Image from "next/image"
 import { isMorningOvertime } from "@/lib/spl-labels"
 import { getSplStatusInfo, getSupervisorDisplayName, splRequiresRealization } from "@/lib/spl-status"
 import SplProgress from "@/components/spl/SplProgress"
+import Icon from "@/components/ui/Icon"
 import LateSubmissionAnnouncement from "@/components/announcements/LateSubmissionAnnouncement"
 import dynamic from "next/dynamic"
 
@@ -793,28 +794,6 @@ export default function DashboardPage() {
     )
   }, [])
 
-  const getHeaderGradient = useCallback(() => {
-    switch (userRole) {
-      case "HR":
-        return "from-green-600 via-green-700 to-green-800"
-      case "MANAGER":
-        return "from-purple-600 via-purple-700 to-purple-800"
-      default:
-        return "from-blue-600 via-blue-700 to-blue-800"
-    }
-  }, [userRole])
-
-  const getHeaderIcon = useCallback(() => {
-    switch (userRole) {
-      case "HR":
-        return "📊"
-      case "MANAGER":
-        return "👔"
-      default:
-        return "👋"
-    }
-  }, [userRole])
-
   const getHeaderDescription = useCallback(() => {
     switch (userRole) {
       case "HR":
@@ -928,29 +907,18 @@ export default function DashboardPage() {
       {/* Enhanced Header Section */}
       <div
         id="dash-header"
-        className={`relative bg-gradient-to-br ${getHeaderGradient()} rounded-2xl p-6 sm:p-8 text-white shadow-2xl overflow-hidden`}
+        className="rounded-xl bg-green-700 p-6 sm:p-8 text-white"
       >
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full -translate-y-32 translate-x-32"></div>
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-white rounded-full translate-y-24 -translate-x-24"></div>
-        </div>
-
-        <div className="relative z-10">
+        <div>
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
             <div className="mb-6 lg:mb-0">
-              <div className="flex items-center space-x-3 mb-4">
-                <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
-                  <span className="text-2xl">{getHeaderIcon()}</span>
-                </div>
-                <div>
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
-                    {getGreeting()}!
-                  </h1>
-                  <p className="text-xl sm:text-2xl font-medium text-white/90 mt-1">
-                    {session?.user?.name}
-                  </p>
-                </div>
+              <div className="mb-4">
+                <h1 className="text-2xl sm:text-3xl font-bold">
+                  {getGreeting()}
+                </h1>
+                <p className="text-lg sm:text-xl font-medium text-white/90 mt-1">
+                  {session?.user?.name}
+                </p>
               </div>
 
               <p className="text-white/80 text-sm sm:text-base mb-4 max-w-2xl">
@@ -958,7 +926,7 @@ export default function DashboardPage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-white/20 text-white backdrop-blur-sm">
+                <span className="inline-flex items-center px-3 py-1.5 rounded-md text-sm font-medium bg-white/15 text-white">
                   <svg
                     className="w-4 h-4 mr-2"
                     fill="currentColor"
@@ -975,7 +943,7 @@ export default function DashboardPage() {
                     : ""}
                 </span>
                 {session?.user?.department && (
-                  <span className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-white/20 text-white backdrop-blur-sm">
+                  <span className="inline-flex items-center px-3 py-1.5 rounded-md text-sm font-medium bg-white/15 text-white">
                     <svg
                       className="w-4 h-4 mr-2"
                       fill="currentColor"
@@ -994,10 +962,14 @@ export default function DashboardPage() {
             </div>
 
             <div className="flex items-center space-x-4">
-              <div className="hidden sm:flex w-20 h-20 bg-white/20 rounded-2xl items-center justify-center backdrop-blur-sm">
-                <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg">
-                  <span className="text-green-600 font-bold text-2xl">TEI</span>
-                </div>
+              <div className="hidden sm:flex w-20 h-20 bg-white rounded-xl items-center justify-center p-2">
+                <Image
+                  src="/logo.png"
+                  alt="Logo PT Tunas Esta Indonesia"
+                  width={64}
+                  height={64}
+                  className="w-full h-full object-contain"
+                />
               </div>
             </div>
           </div>
@@ -1008,12 +980,8 @@ export default function DashboardPage() {
 
       {/* Banner Perlu Tindakan Anda */}
       {(pendingRealizationSpls.length > 0 || unsignedTelatCount > 0 || teamPendingCount > 0) && (
-        <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/70 via-white to-amber-50/40 p-5 shadow-sm space-y-3">
+        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm space-y-3">
           <div className="flex items-center gap-2">
-            <span className="flex h-3 w-3 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-600"></span>
-            </span>
             <h2 className="text-base sm:text-lg font-bold text-gray-900">
               Perlu Tindakan Anda
             </h2>
@@ -1028,7 +996,7 @@ export default function DashboardPage() {
                     <span className="px-2 py-0.5 text-xs font-bold rounded-md bg-blue-100 text-blue-800">
                       {pendingRealizationSpls.length} SPL Perlu Realisasi
                     </span>
-                    <span className="text-xl">⏱️</span>
+                    <Icon name="clock" className="w-5 h-5 text-blue-600" />
                   </div>
                   <p className="text-sm font-semibold text-gray-900">
                     Input Jam Realisasi Lembur
@@ -1043,7 +1011,6 @@ export default function DashboardPage() {
                   className="mt-3.5 w-full py-2 px-3 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <span>Input Realisasi Sekarang</span>
-                  <span>→</span>
                 </button>
               </div>
             )}
@@ -1056,7 +1023,7 @@ export default function DashboardPage() {
                     <span className="px-2 py-0.5 text-xs font-bold rounded-md bg-amber-100 text-amber-800">
                       {unsignedTelatCount} SPL Telat Input
                     </span>
-                    <span className="text-xl">✍️</span>
+                    <Icon name="pencil" className="w-5 h-5 text-amber-600" />
                   </div>
                   <p className="text-sm font-semibold text-gray-900">
                     Tanda Tangan SPL Telat
@@ -1070,20 +1037,19 @@ export default function DashboardPage() {
                   className="mt-3.5 w-full py-2 px-3 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <span>Tanda Tangani di Telat Input</span>
-                  <span>→</span>
                 </Link>
               </div>
             )}
 
             {/* 3. Persetujuan Tim Atasan */}
             {teamPendingCount > 0 && (
-              <div className="bg-white rounded-xl border border-purple-200 p-4 shadow-sm flex flex-col justify-between">
+              <div className="bg-white rounded-xl border border-green-200 p-4 shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="px-2 py-0.5 text-xs font-bold rounded-md bg-purple-100 text-purple-800">
+                    <span className="px-2 py-0.5 text-xs font-bold rounded-md bg-green-100 text-green-800">
                       {teamPendingCount} SPL Menunggu Persetujuan
                     </span>
-                    <span className="text-xl">👥</span>
+                    <Icon name="users" className="w-5 h-5 text-green-700" />
                   </div>
                   <p className="text-sm font-semibold text-gray-900">
                     Persetujuan SPL Tim
@@ -1094,10 +1060,9 @@ export default function DashboardPage() {
                 </div>
                 <Link
                   href={userRole === "MANAGER" ? "/dashboard/hr/persetujuan" : "/dashboard/ga/persetujuan"}
-                  className="mt-3.5 w-full py-2 px-3 text-xs font-bold text-white bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                  className="mt-3.5 w-full py-2 px-3 text-xs font-bold text-white bg-green-700 hover:bg-green-800 rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <span>Periksa Pengajuan Tim</span>
-                  <span>→</span>
                 </Link>
               </div>
             )}
@@ -1116,7 +1081,7 @@ export default function DashboardPage() {
         /* Non-Manager: History Table */
         <div className="space-y-6">
           {showHistoryTable && (
-            <div id="dash-history" className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+            <div id="dash-history" className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
                 <div className="flex items-center">
                   <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
@@ -1142,7 +1107,7 @@ export default function DashboardPage() {
                   <select
                     value={historyMonthFilter}
                     onChange={(e) => setHistoryMonthFilter(e.target.value)}
-                    className="px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-500"
+                    className="px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500"
                   >
                     <option value="ALL">Semua Bulan</option>
                     {historyMonthOptions.map((option) => (
@@ -1220,7 +1185,7 @@ export default function DashboardPage() {
                                   {spl.startTime} - {spl.endTime}
                                 </span>
                                 {isMorningOvertime(spl) && (
-                                  <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md border bg-orange-50 text-orange-700 border-orange-200">
+                                  <span className="px-2 py-0.5 text-xs font-semibold rounded-md border bg-orange-50 text-orange-700 border-orange-200">
                                     Lembur Pagi
                                   </span>
                                 )}
@@ -1287,7 +1252,7 @@ export default function DashboardPage() {
                                     href="/dashboard/telat-input"
                                     className="px-2.5 py-1 text-xs font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-lg whitespace-nowrap"
                                   >
-                                    Tanda Tangani →
+                                    Tanda Tangani
                                   </Link>
                                 )}
                                 {!canInputRealization(spl) && spl.status === "PENDING_MANAGER" && spl.actualEndAt && (
@@ -1297,7 +1262,7 @@ export default function DashboardPage() {
                                 )}
                                 {!canInputRealization(spl) && spl.status === "APPROVED" && (
                                   <span className="text-xs text-green-700 font-semibold whitespace-nowrap">
-                                    Disetujui ✓
+                                    Disetujui
                                   </span>
                                 )}
                                 {!canInputRealization(spl) &&
@@ -1403,7 +1368,7 @@ export default function DashboardPage() {
           <div className="space-y-4">
             {/* Keterangan alur realisasi */}
             <div className="rounded-lg border border-blue-200 bg-blue-50/80 p-3 text-xs text-blue-900 flex items-start gap-2.5">
-              <span className="text-base leading-none mt-0.5">ℹ️</span>
+              <Icon name="info" className="w-4 h-4 mt-0.5 shrink-0" />
               <div>
                 <p className="font-semibold text-blue-950">Realisasi akan dikirim ke Manager setelah disimpan.</p>
                 <p className="text-blue-700 mt-0.5">Pastikan jam mulai dan selesai sesuai pekerjaan lembur yang sebenarnya dilakukan.</p>
@@ -1423,7 +1388,7 @@ export default function DashboardPage() {
                     className="px-2.5 py-1 text-xs font-semibold bg-white border border-blue-300 text-blue-700 rounded-lg hover:bg-blue-50 transition-colors shadow-sm"
                     title="Isi jam realisasi sama persis dengan rencana"
                   >
-                    ⚡ Sesuai rencana
+                    Sesuai rencana
                   </button>
                 </div>
               </div>
@@ -1451,7 +1416,7 @@ export default function DashboardPage() {
                       ? `+${selectedDiffMinutes} menit (melebihi rencana)`
                       : selectedDiffMinutes < 0
                       ? `${selectedDiffMinutes} menit (selesai lebih cepat)`
-                      : "Tepat sesuai rencana ✓"}
+                      : "Tepat sesuai rencana"}
                   </span>
                 </div>
               )}
@@ -1508,7 +1473,7 @@ export default function DashboardPage() {
               <textarea
                 value={realizationNote}
                 onChange={(e) => setRealizationNote(e.target.value)}
-                className="w-full min-h-[100px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full min-h-[100px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
                 placeholder="Isi hasil pekerjaan lembur..."
               />
             </div>
@@ -1525,7 +1490,7 @@ export default function DashboardPage() {
               <textarea
                 value={overrunReason}
                 onChange={(e) => setOverrunReason(e.target.value)}
-                className="w-full min-h-[80px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full min-h-[80px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
                 placeholder={
                   selectedOverrunMinutes !== null && selectedOverrunMinutes > 0
                     ? "Jelaskan mengapa lembur melebihi jam rencana..."

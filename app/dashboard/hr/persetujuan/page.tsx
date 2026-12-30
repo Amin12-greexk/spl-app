@@ -246,8 +246,8 @@ export default function PersetujuanPage() {
                   {/* Badge untuk SPL telat input (diinput IT via Super Admin) */}
                   {(spl.source === "MANUAL" || spl.isManualEntry) && (
                     <div className="px-2 py-1 bg-orange-50 border border-orange-200 rounded-lg text-center">
-                      <p className="text-[10px] text-orange-700 font-semibold">
-                        ⚠️ Telat Input — diinput oleh IT via Super Admin
+                      <p className="text-xs text-orange-700 font-semibold">
+                        Telat input, dimasukkan oleh IT via Super Admin
                       </p>
                     </div>
                   )}
@@ -255,8 +255,8 @@ export default function PersetujuanPage() {
                   {/* Badge untuk SPL yang belum realisasi - untuk keperluan audit */}
                   {!hasRealization && (
                     <div className="px-2 py-1 bg-amber-50 border border-amber-200 rounded-lg text-center">
-                      <p className="text-[10px] text-amber-700 font-semibold">
-                        ⏳ Menunggu input realisasi dari pemohon
+                      <p className="text-xs text-amber-700 font-semibold">
+                        Menunggu input realisasi dari pemohon
                       </p>
                     </div>
                   )}
@@ -281,12 +281,12 @@ export default function PersetujuanPage() {
                       <Button
                         onClick={() => handleApprove(spl.id)}
                         className={`w-full text-xs py-2 ${canApprove
-                          ? "bg-green-600 hover:bg-green-700 text-white"
+                          ? "bg-green-700 hover:bg-green-800 text-white"
                           : "bg-gray-200 text-gray-400 cursor-not-allowed"
                           }`}
                         disabled={isProcessing || !canApprove}
                       >
-                        ✓ Setujui
+                        Setujui
                       </Button>
                     </div>
                     <Button
@@ -294,7 +294,7 @@ export default function PersetujuanPage() {
                       variant="outline"
                       className="flex-1 border-red-600 text-red-600 hover:bg-red-50 text-xs py-2"
                     >
-                      ✗ Tolak
+                      Tolak
                     </Button>
                   </div>
                 </div>
@@ -353,7 +353,7 @@ export default function PersetujuanPage() {
                             key={page}
                             onClick={() => setCurrentPage(page)}
                             className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold ${currentPage === page
-                              ? "z-10 bg-green-600 text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
+                              ? "z-10 bg-green-700 text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
                               : "text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
                               }`}
                           >
@@ -422,7 +422,7 @@ export default function PersetujuanPage() {
             Alasan Penolakan <span className="text-red-500">*</span>
           </label>
           <textarea
-            className="flex w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-[120px]"
+            className="flex w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-[120px]"
             placeholder="Jelaskan alasan penolakan secara detail..."
             value={rejectionReason}
             onChange={(e) => setRejectionReason(e.target.value)}

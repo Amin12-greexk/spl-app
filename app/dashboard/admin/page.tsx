@@ -58,14 +58,14 @@ interface PurgeResult {
 }
 
 const quickActions = [
-  { title: "Kelola User", href: "/dashboard/admin/users", icon: "US", color: "from-blue-500 to-blue-600" },
-  { title: "Mirror Karyawan", href: "/dashboard/admin/employee-mirror", icon: "MR", color: "from-slate-700 to-slate-900" },
-  { title: "Kelola Departemen", href: "/dashboard/admin/departments", icon: "DP", color: "from-orange-500 to-orange-600" },
-  { title: "Cek Absensi", href: "/dashboard/admin/absensi", icon: "AB", color: "from-slate-700 to-red-700" },
-  { title: "Jam Reguler", href: "/dashboard/admin/regular-hours", icon: "JR", color: "from-emerald-500 to-emerald-600" },
-  { title: "Shift Security", href: "/dashboard/admin/security-shifts", icon: "SS", color: "from-indigo-500 to-indigo-600" },
-  { title: "Input SPL Manual", href: "/dashboard/admin/spl-manual", icon: "SP", color: "from-green-500 to-green-600" },
-  { title: "Riwayat SPL", href: "/dashboard/admin/spl-history", icon: "RH", color: "from-purple-500 to-purple-600" },
+  { title: "Kelola User", href: "/dashboard/admin/users", icon: "US" },
+  { title: "Mirror Karyawan", href: "/dashboard/admin/employee-mirror", icon: "MR" },
+  { title: "Kelola Departemen", href: "/dashboard/admin/departments", icon: "DP" },
+  { title: "Cek Absensi", href: "/dashboard/admin/absensi", icon: "AB" },
+  { title: "Jam Reguler", href: "/dashboard/admin/regular-hours", icon: "JR" },
+  { title: "Shift Security", href: "/dashboard/admin/security-shifts", icon: "SS" },
+  { title: "Input SPL Manual", href: "/dashboard/admin/spl-manual", icon: "SP" },
+  { title: "Riwayat SPL", href: "/dashboard/admin/spl-history", icon: "RH" },
 ]
 
 const formatRelativeTime = (value: string) => {
@@ -85,24 +85,18 @@ const formatRelativeTime = (value: string) => {
 function SummaryCard({
   label,
   value,
-  tone,
+  needsAction = false,
 }: {
   label: string
   value: number
-  tone: "slate" | "blue" | "amber" | "rose" | "emerald" | "violet"
+  needsAction?: boolean
 }) {
-  const toneMap = {
-    slate: "border-slate-200 bg-slate-50 text-slate-900",
-    blue: "border-blue-200 bg-blue-50 text-blue-900",
-    amber: "border-amber-200 bg-amber-50 text-amber-900",
-    rose: "border-rose-200 bg-rose-50 text-rose-900",
-    emerald: "border-emerald-200 bg-emerald-50 text-emerald-900",
-    violet: "border-violet-200 bg-violet-50 text-violet-900",
-  }
   return (
-    <div className={`rounded-xl border p-4 shadow-sm ${toneMap[tone]}`}>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.1em] opacity-60">{label}</p>
-      <p className="mt-1 text-2xl font-bold">{value}</p>
+    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <p className="text-xs font-medium text-gray-600">{label}</p>
+      <p className={`mt-1 text-2xl font-bold tabular-nums ${needsAction && value > 0 ? "text-amber-700" : "text-gray-900"}`}>
+        {value}
+      </p>
     </div>
   )
 }
@@ -143,14 +137,14 @@ export default function AdminDashboard() {
   if (status === "loading" || loading || session?.user?.role !== "SUPER_ADMIN") {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-red-200 border-t-red-600" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-green-200 border-t-green-600" />
       </div>
     )
   }
 
   if (!dashboardData) {
     return (
-      <div className="rounded-2xl border border-red-100 bg-red-50 p-6 text-red-800">
+      <div className="rounded-xl border border-red-100 bg-red-50 p-6 text-red-800">
         Dashboard admin gagal dimuat. Coba refresh halaman.
       </div>
     )
@@ -213,7 +207,6 @@ export default function AdminDashboard() {
     if (currentTab.items.length === 0) {
       return (
         <div className="flex items-center justify-center gap-2 py-10 text-sm text-gray-400">
-          <span className="text-green-500">✓</span>
           {currentTab.emptyText}
         </div>
       )
@@ -285,39 +278,32 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <div className="rounded-2xl bg-gradient-to-r from-red-600 via-red-700 to-red-800 p-6 text-white shadow-lg">
+      <div className="rounded-xl bg-green-700 p-6 text-white shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-red-200">
-              Super Admin Control Tower
-            </p>
             <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Dashboard Admin</h1>
-            <p className="mt-1.5 text-sm text-red-100">
+            <p className="mt-1.5 text-sm text-green-100">
               Validitas data, kelengkapan setup, dan jalur cepat untuk audit user maupun SPL.
             </p>
-          </div>
-          <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm backdrop-blur-sm">
-            <p className="font-semibold">Akses penuh aktif</p>
-            <p className="mt-0.5 text-xs text-red-100">Cek data mentah, setup jadwal, dan koreksi cepat.</p>
           </div>
         </div>
       </div>
 
       {/* Summary */}
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-6">
-        <SummaryCard label="User Operasional" value={summary.totalUsers} tone="slate" />
-        <SummaryCard label="Departemen" value={summary.totalDepartments} tone="blue" />
-        <SummaryCard label="Tanpa Supervisor" value={summary.withoutSupervisor} tone="amber" />
-        <SummaryCard label="Tanpa Jam Reguler" value={summary.withoutRegularHours} tone="rose" />
-        <SummaryCard label="Security Belum Shift" value={summary.securityWithoutShiftToday} tone="violet" />
-        <SummaryCard label="SPL Manual Belum TTD" value={summary.manualUnsignedSpls} tone="emerald" />
+        <SummaryCard label="User Operasional" value={summary.totalUsers} />
+        <SummaryCard label="Departemen" value={summary.totalDepartments} />
+        <SummaryCard label="Tanpa Supervisor" value={summary.withoutSupervisor} needsAction />
+        <SummaryCard label="Tanpa Jam Reguler" value={summary.withoutRegularHours} needsAction />
+        <SummaryCard label="Security Belum Shift" value={summary.securityWithoutShiftToday} needsAction />
+        <SummaryCard label="SPL Manual Belum TTD" value={summary.manualUnsignedSpls} needsAction />
       </div>
 
       {/* Main grid */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.7fr_1fr]">
 
         {/* LEFT: Tabbed action items */}
-        <div className="rounded-2xl border border-gray-100 bg-white shadow-sm overflow-hidden">
+        <div className="rounded-xl border border-gray-100 bg-white shadow-sm overflow-hidden">
           <div className="border-b border-gray-100 px-5 pt-5 pb-4">
             <div className="flex items-baseline justify-between mb-3">
               <h3 className="text-base font-bold text-gray-900">Perlu Tindakan</h3>
@@ -338,7 +324,7 @@ export default function AdminDashboard() {
                     }`}
                 >
                   {tab.label}
-                  <span className={`text-[10px] font-bold tabular-nums ${activeTab === i ? "text-white/60" : "text-gray-400"}`}>
+                  <span className={`text-xs font-bold tabular-nums ${activeTab === i ? "text-white/60" : "text-gray-400"}`}>
                     {tab.items.length}
                   </span>
                 </button>
@@ -348,7 +334,7 @@ export default function AdminDashboard() {
 
           <div className="px-3 py-2 min-h-[220px]">
             {currentTab.items.length > 0 && (
-              <p className="px-3 pt-1.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+              <p className="px-3 pt-1.5 pb-1 text-xs font-semibold text-gray-400">
                 {currentTab.subtitle}
               </p>
             )}
@@ -362,8 +348,8 @@ export default function AdminDashboard() {
         <div className="space-y-5">
 
           {/* Quick Actions - 2 col grid */}
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-            <h3 className="mb-3 text-base font-bold text-gray-900">Quick Actions</h3>
+          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h3 className="mb-3 text-base font-bold text-gray-900">Akses Cepat</h3>
             <div className="grid grid-cols-2 gap-2">
               {quickActions.map((action) => (
                 <Link
@@ -371,10 +357,10 @@ export default function AdminDashboard() {
                   href={action.href}
                   className="group flex items-center gap-2.5 rounded-xl border border-gray-100 px-3 py-2.5 transition-colors hover:bg-gray-50"
                 >
-                  <div className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${action.color} text-[9px] font-bold text-white shadow-sm`}>
+                  <div className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-green-50 text-xs font-semibold text-green-800`}>
                     {action.icon}
                   </div>
-                  <p className="text-xs font-semibold text-gray-800 leading-tight group-hover:text-red-600">
+                  <p className="text-xs font-semibold text-gray-800 leading-tight group-hover:text-green-700">
                     {action.title}
                   </p>
                 </Link>
@@ -383,7 +369,7 @@ export default function AdminDashboard() {
           </div>
 
           {/* Token Maintenance */}
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
             <div className="mb-3">
               <h3 className="text-base font-bold text-gray-900">Token Notifikasi</h3>
               <p className="text-xs text-gray-400">Bersihkan FCM token invalid dari database.</p>
@@ -413,11 +399,11 @@ export default function AdminDashboard() {
                     {purgeStats.map((stat) => (
                       <div key={stat.label} className="text-center">
                         <p className={`text-base font-bold tabular-nums ${stat.color}`}>{stat.value}</p>
-                        <p className="text-[10px] text-slate-500">{stat.label}</p>
+                        <p className="text-xs text-slate-500">{stat.label}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-3 text-right text-[10px] text-slate-400">
+                  <p className="mt-3 text-right text-xs text-slate-400">
                     {new Date(purgeResult.processedAt).toLocaleString("id-ID")}
                   </p>
                 </div>
@@ -426,7 +412,7 @@ export default function AdminDashboard() {
           </div>
 
           {/* Recent Activity */}
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
             <div className="mb-3">
               <h3 className="text-base font-bold text-gray-900">Aktivitas Terbaru</h3>
               <p className="text-xs text-gray-400">Perubahan user dan SPL manual terbaru.</p>
@@ -445,7 +431,7 @@ export default function AdminDashboard() {
                       <p className="text-sm font-medium text-gray-900 truncate">{item.title}</p>
                       <p className="text-xs text-gray-500 truncate">{item.subtitle}</p>
                     </div>
-                    <span className="flex-shrink-0 text-[11px] text-gray-400 tabular-nums">
+                    <span className="flex-shrink-0 text-xs text-gray-400 tabular-nums">
                       {formatRelativeTime(item.timestamp)}
                     </span>
                   </Link>

@@ -171,16 +171,16 @@ export default function GADashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div id="ga-header" className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-6 text-white shadow-xl">
+      <div id="ga-header" className="bg-green-700 rounded-xl p-6 text-white shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold mb-2">
-              👥 Dashboard {session?.user.role === "GA" ? "GA" : "Kepala Departemen"}
+              Dashboard {session?.user.role === "GA" ? "GA" : "Kepala Departemen"}
             </h1>
-            <p className="text-blue-100">
+            <p className="text-green-100">
               Data SPL dari tim Anda
             </p>
-            <div className="mt-2 text-sm text-blue-100">
+            <div className="mt-2 text-sm text-green-100">
               Total: {stats.total} SPL
             </div>
           </div>
@@ -239,7 +239,7 @@ export default function GADashboardPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Ketik nama karyawan atau PIN..."
-              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-green-500 focus:border-green-500"
             />
             {searchQuery && (
               <button
@@ -272,7 +272,7 @@ export default function GADashboardPage() {
                 key={status}
                 onClick={() => setFilterStatus(status)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${filterStatus === status
-                    ? "bg-blue-600 text-white"
+                    ? "bg-green-700 text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
               >
@@ -303,7 +303,7 @@ export default function GADashboardPage() {
                 key={period.value}
                 onClick={() => setDateFilter(period.value)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${dateFilter === period.value
-                    ? "bg-green-600 text-white"
+                    ? "bg-green-700 text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
               >
@@ -347,7 +347,7 @@ export default function GADashboardPage() {
               <select
                 value={itemsPerPage}
                 onChange={(e) => handleItemsPerPageChange(Number(e.target.value))}
-                className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm text-gray-900 focus:ring-2 focus:ring-blue-500"
+                className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm text-gray-900 focus:ring-2 focus:ring-green-500"
               >
                 <option value={10}>10</option>
                 <option value={15}>15</option>
@@ -390,7 +390,7 @@ export default function GADashboardPage() {
                       key={pageNumber}
                       onClick={() => handlePageChange(pageNumber)}
                       className={`px-3 py-1.5 text-sm font-medium rounded-lg ${currentPage === pageNumber
-                          ? "bg-blue-600 text-white"
+                          ? "bg-green-700 text-white"
                           : "text-gray-700 bg-white border border-gray-300 hover:bg-gray-50"
                         }`}
                     >

@@ -170,7 +170,7 @@ export default function AdminDepartmentsPage() {
   if (!mounted || loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-4 border-red-200 border-t-red-600"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-4 border-green-200 border-t-green-600"></div>
       </div>
     )
   }
@@ -188,7 +188,7 @@ export default function AdminDepartmentsPage() {
       {/* Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-xl shadow-lg border border-gray-100 p-6 space-y-4"
+        className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4"
       >
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -199,7 +199,7 @@ export default function AdminDepartmentsPage() {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             ref={nameInputRef}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
             placeholder="Contoh: Finance, Marketing"
             required
           />
@@ -217,7 +217,7 @@ export default function AdminDepartmentsPage() {
                 approvalMode: checked ? formData.approvalMode : "DIRECT",
               })
             }}
-            className="h-4 w-4 text-red-600 border-gray-300 rounded"
+            className="h-4 w-4 text-green-600 border-gray-300 rounded"
           />
           Supervised (butuh approval supervisor)
         </label>
@@ -229,7 +229,7 @@ export default function AdminDepartmentsPage() {
             <select
               value={formData.approvalMode}
               onChange={(e) => setFormData({ ...formData, approvalMode: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500"
             >
               <option value="DEPARTMENT_HEAD">Kepala Departemen</option>
               <option value="GA">GA</option>
@@ -244,7 +244,7 @@ export default function AdminDepartmentsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700 transition-colors font-medium disabled:opacity-50"
+            className="bg-green-700 text-white px-5 py-2 rounded-lg hover:bg-green-800 transition-colors font-medium disabled:opacity-50"
           >
             {saving
               ? "Menyimpan..."
@@ -274,7 +274,7 @@ export default function AdminDepartmentsPage() {
               <div key={department.id} className={`p-4 border-b border-gray-100 last:border-b-0 space-y-3 ${isEditing ? "bg-green-50" : "hover:bg-gray-50"}`}>
                 <div className="flex items-start justify-between">
                   <div className="font-medium text-gray-900">{department.name}</div>
-                  <span className={`px-2 py-1 text-[10px] font-medium rounded-full ${getStatusBadge(department.supervised)}`}>
+                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusBadge(department.supervised)}`}>
                     {getStatusLabel(department)}
                   </span>
                 </div>
@@ -310,13 +310,13 @@ export default function AdminDepartmentsPage() {
           <table className="min-w-[520px] w-full whitespace-nowrap">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600">
                   Departemen
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600">
                   Status
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-600">
                   Aksi
                 </th>
               </tr>

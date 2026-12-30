@@ -27,7 +27,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
   const router = useRouter()
   const [showUserMenu, setShowUserMenu] = useState(false)
   const [showNotificationMenu, setShowNotificationMenu] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [loadingNotifications, setLoadingNotifications] = useState(false)
   const [isLoggingOut, setIsLoggingOut] = useState(false)
@@ -37,15 +36,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
   // Get notification count from context (real-time updates via Firebase)
   const { notificationCount, refreshNotificationCount, clearNotificationCount } = useNotificationContext()
-
-  // Efek Glassmorphism saat scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
 
   // Refresh notification count on mount and when session changes
   useEffect(() => {
@@ -482,10 +472,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${isScrolled
-            ? "bg-white/85 backdrop-blur-md shadow-sm border-b border-gray-200/50 py-2"
-            : "bg-white border-b border-gray-100 py-3"
-          }`}
+        className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-gray-200 py-3"
       >
         <div className="px-4 sm:px-6 lg:px-8 w-full">
           <div className="flex items-center justify-between">
@@ -503,7 +490,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               </button>
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 transition-transform hover:scale-105">
+                <div className="w-10 h-10">
                   <Image
                     src="/logo.png"
                     alt="Logo"
@@ -520,7 +507,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                   <h1 className="text-sm font-bold text-gray-900 leading-none mb-1">
                     PT Tunas Esta Indonesia
                   </h1>
-                  <p className="text-xs text-green-600 font-medium tracking-wide bg-green-50 px-2 py-0.5 rounded-full w-fit">
+                  <p className="text-xs text-gray-500">
                     Sistem Pengajuan SPL
                   </p>
                 </div>
@@ -545,8 +532,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
                   {notificationCount > 0 && (
                     <span className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 flex h-4 w-4 sm:h-5 sm:w-5">
-                      <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-red-500 text-[9px] sm:text-[10px] font-bold text-white items-center justify-center border-2 border-white shadow-sm motion-safe:animate-pulse-subtle">
+                      <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-red-500 text-[10px] font-bold text-white items-center justify-center border-2 border-white shadow-sm">
                         {notificationCount > 9 ? '9+' : notificationCount}
                       </span>
                     </span>
@@ -560,13 +546,13 @@ export default function Header({ onMenuClick }: HeaderProps) {
                       setShowNotificationMenu(false)
                     }} />
 
-                    <div className="fixed left-1/2 -translate-x-1/2 top-[72px] w-[92vw] max-w-sm bg-white rounded-xl shadow-xl border border-gray-100 z-40 overflow-hidden motion-safe:animate-scale-in max-h-[60vh] flex flex-col sm:absolute sm:left-auto sm:translate-x-0 sm:top-auto sm:right-0 sm:mt-3 sm:w-96 sm:rounded-2xl sm:max-h-[500px]">
+                    <div className="fixed left-1/2 -translate-x-1/2 top-[72px] w-[92vw] max-w-sm bg-white rounded-xl shadow-lg border border-gray-100 z-40 overflow-hidden motion-safe:animate-scale-in max-h-[60vh] flex flex-col sm:absolute sm:left-auto sm:translate-x-0 sm:top-auto sm:right-0 sm:mt-3 sm:w-96 sm:rounded-xl sm:max-h-[500px]">
                       {/* Header */}
-                      <div className="p-3 sm:p-4 bg-gradient-to-b from-gray-50 to-white border-b border-gray-100">
+                      <div className="p-3 sm:p-4 bg-gray-50 border-b border-gray-100">
                         <div className="flex items-center justify-between">
                           <h3 className="text-sm font-bold text-gray-900">Notifikasi</h3>
                           {notificationCount > 0 && (
-                            <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] font-bold bg-red-100 text-red-700 border border-red-200">
+                            <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200">
                               {notificationCount} Baru
                             </span>
                           )}
@@ -578,7 +564,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                         {loadingNotifications ? (
                           <div className="p-6 sm:p-8 text-center">
                             <div className="spinner h-6 w-6 sm:h-8 sm:w-8 mx-auto"></div>
-                            <p className="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-3 motion-safe:animate-pulse-subtle">Memuat notifikasi...</p>
+                            <p className="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-3">Memuat notifikasi...</p>
                           </div>
                         ) : notifications.length === 0 ? (
                           <div className="p-6 sm:p-8 text-center">
@@ -588,7 +574,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                               </svg>
                             </div>
                             <p className="text-xs sm:text-sm font-medium text-gray-900">Tidak ada notifikasi</p>
-                            <p className="text-[10px] sm:text-xs text-gray-500 mt-1">Notifikasi akan muncul di sini</p>
+                            <p className="text-xs sm:text-xs text-gray-500 mt-1">Notifikasi akan muncul di sini</p>
                           </div>
                         ) : (
                           <div className="divide-y divide-gray-100">
@@ -623,10 +609,10 @@ export default function Header({ onMenuClick }: HeaderProps) {
                                     <p className="text-xs sm:text-sm font-semibold text-gray-900 group-hover:text-green-600 transition-colors line-clamp-1">
                                       {notification.title}
                                     </p>
-                                    <p className="text-[11px] sm:text-xs text-gray-600 mt-0.5 sm:mt-1 line-clamp-2">
+                                    <p className="text-xs sm:text-xs text-gray-600 mt-0.5 sm:mt-1 line-clamp-2">
                                       {notification.message}
                                     </p>
-                                    <p className="text-[10px] sm:text-xs text-gray-400 mt-1 sm:mt-1.5">
+                                    <p className="text-xs sm:text-xs text-gray-400 mt-1 sm:mt-1.5">
                                       {getRelativeTime(notification.createdAt)}
                                     </p>
                                   </div>
@@ -653,7 +639,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                                 router.push("/dashboard/hr/persetujuan")
                               }
                             }}
-                            className="w-full text-center text-[11px] sm:text-xs font-semibold text-green-600 hover:text-green-700 py-2 rounded-lg hover:bg-white transition-colors"
+                            className="w-full text-center text-xs sm:text-xs font-semibold text-green-600 hover:text-green-700 py-2 rounded-lg hover:bg-white transition-colors"
                           >
                             Lihat Semua Notifikasi
                           </button>
@@ -673,10 +659,10 @@ export default function Header({ onMenuClick }: HeaderProps) {
                   }}
                   className={`flex items-center gap-3 pl-1 pr-1 sm:pr-4 py-1 rounded-full border transition-all duration-200 group ${showUserMenu
                       ? "bg-green-50/50 border-green-200 ring-2 ring-green-100"
-                      : "bg-white border-gray-200 hover:border-green-200 hover:shadow-sm"
+                      : "bg-white border-gray-200 hover:border-green-200"
                     }`}
                 >
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white text-sm font-semibold shadow-md border-2 border-white overflow-hidden relative">
+                  <div className="w-9 h-9 rounded-full bg-green-700 flex items-center justify-center text-white text-sm font-semibold shadow-sm border-2 border-white overflow-hidden relative">
                     {session?.user?.image ? (
                       <Image
                         src={session.user.image}
@@ -694,7 +680,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                     <span className="text-xs font-bold text-gray-700 group-hover:text-green-700 transition-colors">
                       {session?.user?.name?.split(" ")[0]}
                     </span>
-                    <span className="text-[10px] text-gray-500 font-medium">
+                    <span className="text-xs text-gray-500 font-medium">
                       {session?.user?.role
                         ? getRoleLabel(session.user.role, session?.user?.department)
                         : ''}
@@ -713,9 +699,9 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 {showUserMenu && (
                   <>
                     <div className="fixed inset-0 z-30 motion-safe:animate-fade-in" onClick={() => setShowUserMenu(false)} />
-                    <div className="absolute right-0 mt-3 w-72 bg-white rounded-2xl shadow-xl border border-gray-100 z-40 overflow-hidden motion-safe:animate-scale-in">
+                    <div className="absolute right-0 mt-3 w-72 bg-white rounded-xl shadow-lg border border-gray-100 z-40 overflow-hidden motion-safe:animate-scale-in">
                       {/* User Info Header */}
-                      <div className="p-5 bg-gradient-to-b from-gray-50 to-white border-b border-gray-100">
+                      <div className="p-5 bg-gray-50 border-b border-gray-100">
                         <div className="flex items-center gap-3 mb-3">
                           <div className="w-12 h-12 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-lg overflow-hidden relative">
                             {session?.user?.image ? (
@@ -736,7 +722,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                           </div>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                          <span className="px-2.5 py-1 rounded-md text-[10px] font-bold bg-green-100 text-green-700 border border-green-200">
+                          <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-green-100 text-green-700 border border-green-200">
                             {session?.user?.role
                               ? getRoleLabel(
                                 session.user.role,
@@ -745,7 +731,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                               : ''}
                           </span>
                           {session?.user?.pin && (
-                            <span className="px-2.5 py-1 rounded-md text-[10px] font-bold bg-blue-50 text-blue-600 border border-blue-100">
+                            <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-600 border border-blue-100">
                               PIN: {session.user.pin}
                             </span>
                           )}
@@ -778,7 +764,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                             </>
                           ) : (
                             <>
-                              <svg className="w-5 h-5 mr-3 motion-safe:group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-5 h-5 mr-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                               </svg>
                               Keluar Aplikasi

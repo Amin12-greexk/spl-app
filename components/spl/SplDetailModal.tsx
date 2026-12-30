@@ -7,6 +7,7 @@ import { getEffectiveHours, getRealizationMinutes } from "@/lib/spl-hours"
 import { isMorningOvertime } from "@/lib/spl-labels"
 import { getSplStatusInfo } from "@/lib/spl-status"
 import SplProgress from "./SplProgress"
+import Icon from "@/components/ui/Icon"
 
 interface SplDetailModalProps {
   spl: Spl | null
@@ -93,8 +94,8 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
       <div>
 
         {/* ── Header: identitas + badge ── */}
-        <div className="flex items-start justify-between gap-3 pb-4 border-b border-gray-100">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-gray-100">
+          <div className="min-w-[10rem] flex-1">
             <h3 className="text-base font-semibold text-gray-900 truncate">
               {spl.requester.name}
             </h3>
@@ -102,14 +103,14 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
               {requesterDepartmentName} · {spl.requester.email}
             </p>
             {spl.requester.pin && (
-              <p className="text-xs text-gray-400 mt-0.5">PIN: {spl.requester.pin}</p>
+              <p className="text-xs text-gray-500 mt-0.5">PIN: {spl.requester.pin}</p>
             )}
           </div>
 
           <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
             {isManual && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border bg-amber-50 text-amber-700 border-amber-200">
-                ⚠️ Telat input
+                Telat input
               </span>
             )}
             {spl.source === "LEGACY" && (
@@ -119,7 +120,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
             )}
             {showMorningBadge && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border bg-amber-50 text-amber-700 border-amber-200">
-                🌅 Lembur pagi
+                Lembur pagi
               </span>
             )}
             {getStatusBadge()}
@@ -134,7 +135,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Penolakan ── */}
         {isRejected && (
           <div className="mt-4 flex items-start gap-2.5 p-3 bg-red-50 border border-red-100 rounded-lg">
-            <span className="text-red-400 text-base mt-0.5">❌</span>
+            <Icon name="warning" className="w-5 h-5 shrink-0 text-red-500" />
             <div>
               <p className="text-sm font-semibold text-red-700">{statusInfo.label}</p>
               <p className="text-sm text-red-600 mt-0.5">{statusInfo.description}</p>
@@ -145,30 +146,30 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Info grid ── */}
         <div className="grid grid-cols-2 mt-4 border border-gray-100 rounded-lg overflow-hidden">
           <div className="p-3 border-b border-r border-gray-100">
-            <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Tanggal</p>
+            <p className="text-xs text-gray-500 mb-1">Tanggal</p>
             <p className="text-sm font-medium text-gray-900">
               {format(new Date(spl.date), "dd MMM yyyy", { locale: id })}
             </p>
           </div>
           <div className="p-3 border-b border-gray-100">
-            <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Waktu</p>
+            <p className="text-xs text-gray-500 mb-1">Waktu</p>
             <p className="text-sm font-medium text-gray-900">
               {spl.startTime} – {spl.endTime}
             </p>
           </div>
           <div className={`p-3 ${spl.projectName ? "border-r border-gray-100" : "col-span-2"}`}>
-            <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Total jam</p>
+            <p className="text-xs text-gray-500 mb-1">Total jam</p>
             <p className="text-sm font-semibold text-green-600">{displayHoursText}</p>
           </div>
           {spl.projectName && (
             <div className="p-3">
-              <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Proyek</p>
+              <p className="text-xs text-gray-500 mb-1">Proyek</p>
               <p className="text-sm font-medium text-gray-900 truncate">{spl.projectName}</p>
             </div>
           )}
           {realizationRange() && (
             <div className="col-span-2 p-3 border-t border-gray-100">
-              <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Realisasi</p>
+              <p className="text-xs text-gray-500 mb-1">Realisasi</p>
               <p className="text-sm font-medium text-gray-900">
                 {realizationRange()}
                 {realizationHoursText && (
@@ -181,15 +182,15 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
 
         {/* ── Alasan lembur ── */}
         <div className="mt-4">
-          <p className="text-xs text-gray-400 uppercase tracking-wide mb-1.5">Alasan lembur</p>
+          <p className="text-xs text-gray-500 mb-1.5">Alasan lembur</p>
           <p className="text-sm text-gray-700 leading-relaxed">{spl.reason}</p>
         </div>
 
         {/* ── Alasan keterlambatan (pengajuan telat oleh karyawan) ── */}
         {spl.isLate && (
           <div className="mt-4 p-3 rounded-lg border border-orange-200 bg-orange-50">
-            <p className="text-xs text-orange-700 uppercase tracking-wide mb-1.5 font-semibold">
-              ⏰ Pengajuan telat
+            <p className="text-xs text-orange-700 mb-1.5 font-semibold">
+              Pengajuan telat
             </p>
             <p className="text-sm text-gray-700 leading-relaxed">
               {spl.lateReason || "-"}
@@ -209,7 +210,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Catatan realisasi ── */}
         {spl.realizationNote && (
           <div className="mt-4 pt-4 border-t border-gray-100">
-            <p className="text-xs text-gray-400 uppercase tracking-wide mb-1.5">
+            <p className="text-xs text-gray-500 mb-1.5">
               Catatan realisasi
             </p>
             <p className="text-sm text-gray-700 leading-relaxed">{spl.realizationNote}</p>
@@ -219,7 +220,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Alasan overrun ── */}
         {spl.overrunReason && (
           <div className="mt-4 p-3 bg-red-50 border border-red-100 rounded-lg">
-            <p className="text-xs font-semibold text-red-600 uppercase tracking-wide mb-1.5">
+            <p className="text-xs font-semibold text-red-600 mb-1.5">
               Alasan realisasi
             </p>
             <p className="text-sm text-red-700 leading-relaxed">{spl.overrunReason}</p>
@@ -229,7 +230,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Warning: telat input ── */}
         {isManual && (
           <div className="mt-4 flex items-start gap-2.5 p-3 bg-amber-50 border border-amber-100 rounded-lg">
-            <span className="text-amber-500 text-base mt-0.5">⚠️</span>
+            <Icon name="warning" className="w-5 h-5 shrink-0 text-amber-600" />
             <div>
               <p className="text-sm font-semibold text-amber-800">SPL telat input</p>
               <p className="text-sm text-amber-700 mt-0.5 leading-relaxed">
@@ -243,7 +244,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Foto bukti (sebelum) ── */}
         {spl.proofImage && (
           <div className="mt-4 pt-4 border-t border-gray-100">
-            <p className="text-xs text-gray-400 uppercase tracking-wide mb-2">
+            <p className="text-xs text-gray-500 mb-2">
               Foto bukti pengerjaan
             </p>
             <div className="relative w-full h-52 rounded-lg overflow-hidden bg-gray-50 border border-gray-100">
@@ -262,7 +263,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Foto bukti realisasi ── */}
         {spl.realizationProofImage && (
           <div className="mt-4 pt-4 border-t border-gray-100">
-            <p className="text-xs text-gray-400 uppercase tracking-wide mb-2">
+            <p className="text-xs text-gray-500 mb-2">
               Foto bukti realisasi
             </p>
             <div className="relative w-full h-52 rounded-lg overflow-hidden bg-gray-50 border border-gray-100">
@@ -281,7 +282,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Tanda tangan ── */}
         {spl.signature && (
           <div className="mt-4 pt-4 border-t border-gray-100">
-            <p className="text-xs text-gray-400 uppercase tracking-wide mb-2">
+            <p className="text-xs text-gray-500 mb-2">
               Tanda tangan pemohon
             </p>
             <div className="relative w-full h-28 rounded-lg overflow-hidden bg-gray-50 border border-gray-100">
@@ -300,7 +301,6 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Supervisor approval ── */}
         {spl.supervisorApprovalDate && (
           <div className="mt-4 flex items-center gap-2.5 p-3 bg-green-50 border border-green-100 rounded-lg">
-            <span className="text-green-500 text-base">✓</span>
             <div>
               <p className="text-sm font-semibold text-green-800">
                 {spl.supervisor?.role === "SUPER_ADMIN"
@@ -320,7 +320,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Alasan penolakan manager ── */}
         {spl.rejectionReason && (
           <div className="mt-4 p-3 bg-red-50 border border-red-100 rounded-lg">
-            <p className="text-xs font-semibold text-red-600 uppercase tracking-wide mb-1.5">
+            <p className="text-xs font-semibold text-red-600 mb-1.5">
               Alasan penolakan
             </p>
             <p className="text-sm text-red-700 leading-relaxed">{spl.rejectionReason}</p>
@@ -330,7 +330,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
         {/* ── Alasan penolakan supervisor ── */}
         {spl.supervisorRejectionReason && (
           <div className="mt-3 p-3 bg-red-50 border border-red-100 rounded-lg">
-            <p className="text-xs font-semibold text-red-600 uppercase tracking-wide mb-1.5">
+            <p className="text-xs font-semibold text-red-600 mb-1.5">
               Alasan penolakan (supervisor)
             </p>
             <p className="text-sm text-red-700 leading-relaxed">
@@ -348,7 +348,7 @@ export default function SplDetailModal({ spl, isOpen, onClose }: SplDetailModalP
             <div>
               <p className="text-sm font-medium text-gray-800">{spl.approver.name}</p>
               {spl.approvalDate && (
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-xs text-gray-500 mt-0.5">
                   Disetujui{" "}
                   {format(new Date(spl.approvalDate), "dd MMM yyyy, HH:mm", { locale: id })}
                 </p>

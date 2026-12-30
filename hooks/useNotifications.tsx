@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react"
 import { useSession } from "next-auth/react"
 import toast from "react-hot-toast"
+import Icon from "@/components/ui/Icon"
 
 export function useNotifications() {
   const { data: session } = useSession()
@@ -128,7 +129,7 @@ export function useNotifications() {
                   <div className="flex items-start">
                     <div className="flex-shrink-0 pt-0.5">
                       <div className="h-10 w-10 rounded-full bg-green-500 flex items-center justify-center">
-                        <span className="text-white text-xl">🔔</span>
+                        <Icon name="bell" className="w-5 h-5 text-white" />
                       </div>
                     </div>
                     <div className="ml-3 flex-1">

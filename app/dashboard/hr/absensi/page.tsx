@@ -139,11 +139,11 @@ export default function CekAbsensiPage() {
   return (
     <div className="space-y-6 sm:space-y-8 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="bg-gradient-to-br from-green-600 via-green-700 to-green-800 rounded-xl sm:rounded-2xl p-4 sm:p-6 text-white shadow-xl">
+      <div className="bg-green-700 rounded-xl sm:rounded-xl p-4 sm:p-6 text-white shadow-sm">
         <div className="flex flex-col gap-3 sm:gap-4">
           <div className="flex items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-lg sm:rounded-xl flex items-center justify-center backdrop-blur-sm flex-shrink-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                 <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                 </svg>
@@ -154,7 +154,7 @@ export default function CekAbsensiPage() {
               </div>
             </div>
             <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-              <span className="px-2 sm:px-3 py-1 sm:py-1.5 bg-white/20 backdrop-blur-sm rounded-md sm:rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+              <span className="px-2 sm:px-3 py-1 sm:py-1.5 bg-white/20 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
                 {filteredAttendanceUsers.length} user
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function CekAbsensiPage() {
       </div>
 
       {/* User PIN Table - Moved to Top */}
-      <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-4 sm:p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
         <div className="flex flex-col gap-4 mb-4 sm:mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="min-w-0">
@@ -210,21 +210,21 @@ export default function CekAbsensiPage() {
 
         <div className="overflow-x-auto rounded-lg border border-gray-200">
           <table className="min-w-[900px] w-full divide-y divide-gray-200">
-            <thead className="bg-gradient-to-r from-gray-50 to-gray-100">
+            <thead className="bg-gray-50">
               <tr>
-                <th className="px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th className="px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700">
                   Nama
                 </th>
-                <th className="px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th className="px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700">
                   PIN
                 </th>
-                <th className="hidden lg:table-cell px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th className="hidden lg:table-cell px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700">
                   Departemen
                 </th>
-                <th className="hidden xl:table-cell px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th className="hidden xl:table-cell px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700">
                   Role
                 </th>
-                <th className="hidden md:table-cell px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th className="hidden md:table-cell px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-700">
                   Email
                 </th>
               </tr>
@@ -256,7 +256,7 @@ export default function CekAbsensiPage() {
                   <tr key={user.id} className="hover:bg-green-50 transition-colors">
                     <td className="px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap">
                       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-xs sm:text-sm flex-shrink-0">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-green-700 rounded-full flex items-center justify-center text-white font-bold text-xs sm:text-sm flex-shrink-0">
                           {user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
                         </div>
                         <span className="text-xs sm:text-sm font-semibold text-gray-900 truncate">{user.name}</span>
@@ -271,7 +271,7 @@ export default function CekAbsensiPage() {
                           type="button"
                           onClick={() => handleCheckAttendance(user.pin || "")}
                           disabled={!user.pin}
-                          className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-white bg-gradient-to-r from-green-600 to-green-700 rounded-lg hover:from-green-700 hover:to-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow"
+                          className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-white bg-green-700 rounded-lg hover:bg-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow"
                         >
                           <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -329,7 +329,7 @@ export default function CekAbsensiPage() {
                     onClick={() => setCurrentPage(pageNumber)}
                     className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border ${
                       pageNumber === safePage
-                        ? "bg-green-600 text-white border-green-600"
+                        ? "bg-green-700 text-white border-green-600"
                         : "border-gray-200 text-gray-600 hover:bg-gray-50"
                     }`}
                   >

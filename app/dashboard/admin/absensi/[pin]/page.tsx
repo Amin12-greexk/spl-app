@@ -378,7 +378,7 @@ export default function AdminAttendanceDetailPage() {
     return (
       <div className="flex min-h-[420px] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-red-600"></div>
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-green-600"></div>
           <p className="text-sm font-medium text-slate-600">
             Memuat detail absensi...
           </p>
@@ -389,11 +389,11 @@ export default function AdminAttendanceDetailPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.16),_transparent_34%),linear-gradient(135deg,_#0f172a,_#1e293b_52%,_#7f1d1d)] p-6 text-white shadow-2xl sm:p-8">
+      <div className="overflow-hidden rounded-xl bg-green-700 p-6 text-white shadow-sm sm:p-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-red-100">
-              Attendance Detail
+            <p className="text-xs font-semibold text-green-100">
+              Detail Absensi
             </p>
             <h1 className="mt-2 text-3xl font-bold">
               {user?.name || `PIN ${pinValue}`}
@@ -424,7 +424,7 @@ export default function AdminAttendanceDetailPage() {
               type="button"
               onClick={exportToExcel}
               disabled={exporting || Boolean(dateRangeInfo.error) || dailyRows.length === 0}
-              className="inline-flex items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {exporting ? "Export..." : "Export Excel"}
             </button>
@@ -432,7 +432,7 @@ export default function AdminAttendanceDetailPage() {
               type="button"
               onClick={() => fetchAttendance()}
               disabled={refreshing}
-              className="inline-flex items-center justify-center rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-green-800 transition hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {refreshing ? "Memuat..." : "Refresh Absensi"}
             </button>
@@ -441,32 +441,32 @@ export default function AdminAttendanceDetailPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-600">
             Hari Hadir
           </p>
-          <p className="mt-2 text-3xl font-bold text-emerald-900">
+          <p className="mt-2 text-3xl font-bold tabular-nums text-green-700">
             {summary.presentDays}
           </p>
         </div>
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-600">
             Hari 1 Scan
           </p>
-          <p className="mt-2 text-3xl font-bold text-amber-900">
+          <p className="mt-2 text-3xl font-bold tabular-nums text-amber-700">
             {summary.partialDays}
           </p>
         </div>
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-rose-700">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-600">
             Tanpa Scan
           </p>
-          <p className="mt-2 text-3xl font-bold text-rose-900">
+          <p className="mt-2 text-3xl font-bold tabular-nums text-red-700">
             {summary.absentDays}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-600">
             Total Scan
           </p>
           <p className="mt-2 text-3xl font-bold text-slate-900">
@@ -475,7 +475,7 @@ export default function AdminAttendanceDetailPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr_auto] xl:items-end">
           <div>
             <label className="mb-2 block text-sm font-semibold text-slate-700">
@@ -485,7 +485,7 @@ export default function AdminAttendanceDetailPage() {
               type="date"
               value={rangeStart}
               onChange={(event) => setRangeStart(event.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-500"
             />
           </div>
           <div>
@@ -496,10 +496,10 @@ export default function AdminAttendanceDetailPage() {
               type="date"
               value={rangeEnd}
               onChange={(event) => setRangeEnd(event.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-500"
             />
           </div>
-          <div className="rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
+          <div className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
             Maksimal range {MAX_RANGE_DAYS} hari.
           </div>
         </div>
@@ -510,7 +510,7 @@ export default function AdminAttendanceDetailPage() {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-200 px-5 py-4">
           <h2 className="text-lg font-bold text-slate-900">Ringkasan Harian</h2>
           <p className="mt-1 text-sm text-slate-500">

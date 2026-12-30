@@ -180,9 +180,9 @@ export default function TimePicker({
 
         {/* Dropdown Picker */}
         {showPicker && !disabled && (
-          <div className="absolute z-[100] mt-2 w-full bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden motion-safe:animate-scale-in">
+          <div className="absolute z-[100] mt-2 w-full bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden motion-safe:animate-scale-in">
             {/* Header */}
-            <div className="bg-gradient-to-r from-green-600 to-green-700 px-4 py-3 flex items-center justify-between">
+            <div className="bg-green-700 px-4 py-3 flex items-center justify-between">
               <div className="text-white">
                 <p className="text-xs font-medium opacity-90">Pilih Waktu</p>
                 <p className="text-lg font-bold font-mono tracking-wider">
@@ -220,7 +220,7 @@ export default function TimePicker({
                         className={cn(
                           "w-full px-4 py-2.5 text-left text-sm font-mono transition-micro hover:bg-green-50 hover:text-green-700",
                           hour === h
-                            ? "bg-green-600 text-white font-bold hover:bg-green-700 hover:text-white"
+                            ? "bg-green-700 text-white font-bold hover:bg-green-800 hover:text-white"
                             : "text-gray-700"
                         )}
                       >
@@ -247,7 +247,7 @@ export default function TimePicker({
                         className={cn(
                           "w-full px-4 py-2.5 text-left text-sm font-mono transition-micro hover:bg-green-50 hover:text-green-700",
                           minute === m
-                            ? "bg-green-600 text-white font-bold hover:bg-green-700 hover:text-white"
+                            ? "bg-green-700 text-white font-bold hover:bg-green-800 hover:text-white"
                             : "text-gray-700"
                         )}
                       >
@@ -290,7 +290,7 @@ export default function TimePicker({
                 <button
                   type="button"
                   onClick={() => setShowPicker(false)}
-                  className="flex-1 px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition-micro shadow-sm hover:shadow-md"
+                  className="flex-1 px-4 py-2 text-sm font-medium text-white bg-green-700 rounded-lg hover:bg-green-800 transition-micro shadow-sm"
                 >
                   Done
                 </button>

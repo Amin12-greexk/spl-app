@@ -63,9 +63,9 @@ export default function Error({
   const errorDetails = getErrorDetails()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-red-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 sm:p-12 text-center border border-gray-100">
+        <div className="bg-white rounded-xl shadow-sm p-8 sm:p-12 text-center border border-gray-100">
           {/* Logo */}
           <div className="flex justify-center mb-6">
             <div className="relative w-20 h-20 sm:w-24 sm:h-24">
@@ -81,7 +81,7 @@ export default function Error({
 
           {/* Error Icon */}
           <div className="mb-6">
-            <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto bg-gradient-to-br from-red-100 to-red-200 rounded-full flex items-center justify-center">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto bg-red-100 rounded-full flex items-center justify-center">
               <svg
                 className="w-12 h-12 sm:w-16 sm:h-16 text-red-600"
                 fill="none"
@@ -128,7 +128,7 @@ export default function Error({
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
               onClick={reset}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white font-semibold rounded-xl hover:from-green-700 hover:to-green-800 transition-all shadow-lg hover:shadow-xl"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-700 text-white font-semibold rounded-xl hover:bg-green-800 transition-all shadow-sm"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

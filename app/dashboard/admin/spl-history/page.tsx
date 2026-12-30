@@ -321,7 +321,7 @@ export default function SplHistoryPage() {
           <strong>User:</strong> ${requesterName}<br/>
           <strong>Tanggal:</strong> ${new Date(date).toLocaleDateString("id-ID")}
         </p>
-        <p class="text-red-600 text-sm mt-3">⚠️ Tindakan ini tidak dapat dibatalkan!</p>
+        <p class="text-red-600 text-sm mt-3">Tindakan ini tidak dapat dibatalkan.</p>
       `,
       icon: "warning",
       showCancelButton: true,
@@ -1271,7 +1271,7 @@ export default function SplHistoryPage() {
   if (isInitialLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-4 border-red-200 border-t-red-600"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-4 border-green-200 border-t-green-600"></div>
       </div>
     )
   }
@@ -1291,7 +1291,7 @@ export default function SplHistoryPage() {
             Urut: Tanggal Terbaru
           </span>
           {searchQuery.trim() && (
-            <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+            <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">
               Hasil pencarian: {total}
             </span>
           )}
@@ -1301,7 +1301,7 @@ export default function SplHistoryPage() {
       {/* Focused User Insight */}
       {focusedUser && (
         <div className="animate-in fade-in slide-in-from-top-4 duration-500 mb-2">
-          <div className="bg-gradient-to-br from-red-600 to-red-800 rounded-2xl shadow-md p-5 text-white">
+          <div className="bg-green-700 rounded-xl shadow-sm p-5 text-white">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="h-14 w-14 rounded-full bg-white/20 flex items-center justify-center text-xl font-bold border-2 border-white/30">
@@ -1309,16 +1309,16 @@ export default function SplHistoryPage() {
                 </div>
                 <div>
                   <h2 className="text-lg font-bold leading-tight">{focusedUser.name}</h2>
-                  <p className="text-red-100 text-xs">
+                  <p className="text-green-100 text-xs">
                     PIN: {focusedUser.pin || "-"} • {(focusedUser.department?.name || focusedUser.departmentName || "-")}
                   </p>
-                  <p className="text-red-100 text-[10px] mt-0.5 opacity-80">{focusedUser.position || "-"}</p>
+                  <p className="text-green-100 text-xs mt-0.5 opacity-80">{focusedUser.position || "-"}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => router.push(`/dashboard/admin/employee-mirror/${focusedUser.id}`)}
-                  className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-xs font-semibold transition-all backdrop-blur-sm border border-white/20 flex items-center gap-2"
+                  className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-xs font-semibold transition-all border border-white/20 flex items-center gap-2"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -1379,7 +1379,7 @@ export default function SplHistoryPage() {
               placeholder="Cari nama, email, ID SPL, ID user, PIN, project, atau alasan..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-10 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-10 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
             <svg
               className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
@@ -1417,7 +1417,7 @@ export default function SplHistoryPage() {
               setFilterStatus(e.target.value)
               setPage(1)
             }}
-            className="rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500"
           >
             <option value="ALL">Semua Status</option>
             <option value="PENDING_SUPERADMIN">Pending Super Admin</option>
@@ -1458,7 +1458,7 @@ export default function SplHistoryPage() {
                 key={period.value}
                 onClick={() => setDateFilter(period.value)}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${dateFilter === period.value
-                  ? "bg-blue-600 text-white"
+                  ? "bg-green-700 text-white"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
               >
@@ -1471,18 +1471,18 @@ export default function SplHistoryPage() {
           {dateFilter === "CUSTOM" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
               <div>
-                <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Tanggal Mulai</label>
+                <label className="block text-xs font-medium text-gray-500 mb-1">Tanggal Mulai</label>
                 <input
-                className="w-full rounded-md border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-green-500"
                 type="date"
                 value={customStartDate}
                 onChange={(e) => setCustomStartDate(e.target.value)}
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Tanggal Selesai</label>
+                <label className="block text-xs font-medium text-gray-500 mb-1">Tanggal Selesai</label>
                 <input
-                className="w-full rounded-md border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-green-500"
                 type="date"
                 value={customEndDate}
                 onChange={(e) => setCustomEndDate(e.target.value)}
@@ -1507,7 +1507,7 @@ export default function SplHistoryPage() {
             </Button>
             <Button
               onClick={exportToExcel}
-              className="flex items-center justify-center gap-2 bg-gradient-to-r from-green-600 to-green-700 flex-1 lg:flex-none text-white hover:from-green-700 hover:to-green-800"
+              className="flex items-center justify-center gap-2 bg-green-700 flex-1 lg:flex-none text-white hover:bg-green-800"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -1516,7 +1516,7 @@ export default function SplHistoryPage() {
             </Button>
             <Button
               onClick={generateRekapPdf}
-              className="flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-purple-700 flex-1 lg:flex-none text-white hover:from-purple-700 hover:to-purple-800"
+              className="flex items-center justify-center gap-2 bg-gray-700 flex-1 lg:flex-none text-white hover:bg-gray-800"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -1551,7 +1551,7 @@ export default function SplHistoryPage() {
               </div>
               <div>
                 <div 
-                  className="font-semibold text-gray-900 cursor-pointer hover:text-red-600 transition-colors"
+                  className="font-semibold text-gray-900 cursor-pointer hover:text-green-700 transition-colors"
                   onClick={() => focusOnUser(spl.requester.name)}
                 >
                   {spl.requester.name}
@@ -1615,14 +1615,14 @@ export default function SplHistoryPage() {
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden lg:table-cell">Waktu</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jam</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden xl:table-cell">Alasan</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Type</th>
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500">Tanggal</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500">User</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 hidden lg:table-cell">Waktu</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500">Jam</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 hidden xl:table-cell">Alasan</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500">Status</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 hidden sm:table-cell">Type</th>
+                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500">Aksi</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -1638,13 +1638,13 @@ export default function SplHistoryPage() {
                   <td className="px-4 py-4">
                     <div className="max-w-[150px] lg:max-w-[200px]">
                       <div 
-                        className="font-semibold text-gray-900 cursor-pointer hover:text-red-600 transition-colors truncate"
+                        className="font-semibold text-gray-900 cursor-pointer hover:text-green-700 transition-colors truncate"
                         onClick={() => focusOnUser(spl.requester.name)}
                         title={spl.requester.name}
                       >
                         {spl.requester.name}
                       </div>
-                      <div className="text-[10px] text-gray-500 truncate">
+                      <div className="text-xs text-gray-500 truncate">
                         {(spl.requester.department?.name || spl.requester.departmentName || "-")}
                       </div>
                     </div>
@@ -1660,7 +1660,7 @@ export default function SplHistoryPage() {
                     <div className="text-sm font-bold text-gray-900">
                       {formatHoursDisplay(getEffectiveHours(spl) ?? spl.totalHours)}
                     </div>
-                    <div className="lg:hidden text-[10px] text-gray-400">
+                    <div className="lg:hidden text-xs text-gray-400">
                       {spl.startTime}-{spl.endTime}
                     </div>
                   </td>
@@ -1675,17 +1675,17 @@ export default function SplHistoryPage() {
                   <td className="px-4 py-4 whitespace-nowrap hidden sm:table-cell">
                     <div className="flex flex-col gap-1">
                       {spl.isManualEntry && (
-                        <span className="px-1.5 py-0.5 bg-purple-100 text-purple-700 text-[10px] font-bold rounded text-center border border-purple-200">
+                        <span className="px-1.5 py-0.5 bg-purple-100 text-purple-700 text-xs font-bold rounded text-center border border-purple-200">
                           MANUAL
                         </span>
                       )}
                       {isMorningOvertime(spl) && (
-                        <span className="px-1.5 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded text-center border border-orange-200">
+                        <span className="px-1.5 py-0.5 bg-orange-100 text-orange-700 text-xs font-bold rounded text-center border border-orange-200">
                           PAGI
                         </span>
                       )}
                       {!spl.isManualEntry && !isMorningOvertime(spl) && (
-                        <span className="px-1.5 py-0.5 bg-gray-100 text-gray-500 text-[10px] font-medium rounded text-center">
+                        <span className="px-1.5 py-0.5 bg-gray-100 text-gray-500 text-xs font-medium rounded text-center">
                           SYSTEM
                         </span>
                       )}
@@ -1758,7 +1758,7 @@ export default function SplHistoryPage() {
               onChange={(e) =>
                 setEditForm((prev) => ({ ...prev, date: e.target.value }))
               }
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1773,7 +1773,7 @@ export default function SplHistoryPage() {
                 onChange={(e) =>
                   setEditForm((prev) => ({ ...prev, startTime: e.target.value }))
                 }
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
                 placeholder="HH:mm"
               />
             </div>
@@ -1788,7 +1788,7 @@ export default function SplHistoryPage() {
                 onChange={(e) =>
                   setEditForm((prev) => ({ ...prev, endTime: e.target.value }))
                 }
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
                 placeholder="HH:mm"
               />
             </div>
@@ -1806,7 +1806,7 @@ export default function SplHistoryPage() {
                   onChange={() =>
                     setEditForm((prev) => ({ ...prev, endDayOffset: 0 }))
                   }
-                  className="h-4 w-4 text-red-600 border-gray-300"
+                  className="h-4 w-4 text-green-600 border-gray-300"
                 />
                 1 Hari
               </label>
@@ -1818,7 +1818,7 @@ export default function SplHistoryPage() {
                   onChange={() =>
                     setEditForm((prev) => ({ ...prev, endDayOffset: 1 }))
                   }
-                  className="h-4 w-4 text-red-600 border-gray-300"
+                  className="h-4 w-4 text-green-600 border-gray-300"
                 />
                 2 Hari (Selesai Besok)
               </label>
@@ -1901,7 +1901,7 @@ export default function SplHistoryPage() {
               onChange={(e) =>
                 setEditForm((prev) => ({ ...prev, reason: e.target.value }))
               }
-              className="w-full min-h-[120px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="w-full min-h-[120px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500"
               placeholder="Isi alasan lembur..."
             />
           </div>
@@ -1915,7 +1915,7 @@ export default function SplHistoryPage() {
               onChange={(e) =>
                 setEditForm((prev) => ({ ...prev, projectName: e.target.value }))
               }
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500"
               placeholder="Nama proyek..."
             />
           </div>

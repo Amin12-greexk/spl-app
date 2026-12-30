@@ -122,7 +122,7 @@ export default function AdminUsersPage() {
   if (!mounted || loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-4 border-red-200 border-t-red-600"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-4 border-green-200 border-t-green-600"></div>
       </div>
     )
   }
@@ -137,7 +137,7 @@ export default function AdminUsersPage() {
         </div>
         <Link
           href="/dashboard/admin/users/new"
-          className="inline-flex justify-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium w-full sm:w-auto"
+          className="inline-flex justify-center px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition-colors font-medium w-full sm:w-auto"
         >
           + Tambah User
         </Link>
@@ -150,7 +150,7 @@ export default function AdminUsersPage() {
           placeholder="Cari user (nama, email, role)..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-200 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+          className="w-full px-4 py-2 border border-gray-200 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
         />
       </div>
 
@@ -217,13 +217,13 @@ export default function AdminUsersPage() {
           <table className="min-w-[900px] w-full whitespace-nowrap">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nama</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Dept</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Supervisor</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">SPL</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600">Nama</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600">Email</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600">Role</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600">Dept</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600">Supervisor</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600">SPL</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-600">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">

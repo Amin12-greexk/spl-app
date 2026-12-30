@@ -252,7 +252,7 @@ export default function GAApprovalPage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-green-600 to-green-700 rounded-xl p-6 text-white shadow-xl">
+      <div className="bg-green-700 rounded-xl p-6 text-white shadow-sm">
         <h1 className="text-2xl sm:text-3xl font-bold mb-2">
           {isSuperAdminQueue ? "Mirror Persetujuan SPL" : "Persetujuan SPL Tim"}
         </h1>
@@ -301,7 +301,7 @@ export default function GAApprovalPage() {
               <div className="flex gap-2">
                 <Button
                   onClick={() => handleApprove(spl)}
-                  className="flex-1 bg-green-600 hover:bg-green-700 text-white text-xs py-2"
+                  className="flex-1 bg-green-700 hover:bg-green-800 text-white text-xs py-2"
                   disabled={isSubmitting || isRefreshing}
                 >
                   Setujui
@@ -442,7 +442,7 @@ export default function GAApprovalPage() {
               </Button>
               <Button
                 onClick={submitApproval}
-                className="flex-1 bg-green-600 hover:bg-green-700"
+                className="flex-1 bg-green-700 hover:bg-green-800"
                 disabled={isSubmitting || isLoadingSelectedSpl}
               >
                 {isSubmitting
@@ -488,7 +488,7 @@ export default function GAApprovalPage() {
               <textarea
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                 rows={4}
                 placeholder="Jelaskan alasan penolakan..."
                 required

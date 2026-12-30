@@ -32,17 +32,17 @@ function StatPill({
   tone: "blue" | "amber" | "emerald" | "rose" | "violet" | "orange"
 }) {
   const toneMap = {
-    blue: "border-blue-200 bg-blue-50 text-blue-900",
-    amber: "border-amber-200 bg-amber-50 text-amber-900",
-    emerald: "border-emerald-200 bg-emerald-50 text-emerald-900",
-    rose: "border-rose-200 bg-rose-50 text-rose-900",
-    violet: "border-violet-200 bg-violet-50 text-violet-900",
-    orange: "border-orange-200 bg-orange-50 text-orange-900",
+    blue: "text-gray-900",
+    amber: "text-amber-700",
+    emerald: "text-green-700",
+    rose: "text-red-700",
+    violet: "text-gray-900",
+    orange: "text-amber-700",
   }
   return (
-    <div className={`rounded-xl border p-4 shadow-sm ${toneMap[tone]}`}>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.1em] opacity-60">{label}</p>
-      <p className="mt-1 text-2xl font-bold tabular-nums">{value}</p>
+    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <p className="text-xs font-medium text-gray-600">{label}</p>
+      <p className={`mt-1 text-2xl font-bold tabular-nums ${toneMap[tone]}`}>{value}</p>
     </div>
   )
 }
@@ -775,12 +775,9 @@ export default function HRViewPage() {
       )}
 
       {/* Hero */}
-      <div className="rounded-2xl bg-gradient-to-r from-green-600 via-green-700 to-green-800 p-6 text-white shadow-lg">
+      <div className="rounded-xl bg-green-700 p-6 text-white shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-green-200">
-              Human Resources
-            </p>
             <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Data & Laporan SPL</h1>
             <p className="mt-1.5 text-sm text-green-100">
               {getDateFilterLabel()}
@@ -789,7 +786,7 @@ export default function HRViewPage() {
               {isFetchingMore && " · Memuat data tambahan…"}
             </p>
           </div>
-          <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm backdrop-blur-sm">
+          <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm">
             <p className="font-semibold tabular-nums">{stats.total} SPL</p>
             <p className="mt-0.5 text-xs text-green-100">{stats.approvedHours} jam ACC Manager</p>
           </div>
@@ -807,7 +804,7 @@ export default function HRViewPage() {
       </div>
 
       {/* Filter + Export Panel */}
-      <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
         <div className="space-y-4">
 
           {/* Search */}
@@ -839,7 +836,7 @@ export default function HRViewPage() {
           {/* Status + Period filters side by side */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-gray-400">Status</p>
+              <p className="mb-2 text-xs font-medium text-gray-600">Status</p>
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { value: "ALL", label: "Semua" },
@@ -853,7 +850,7 @@ export default function HRViewPage() {
                     onClick={() => setFilterStatus(s.value)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors
                       ${filterStatus === s.value
-                        ? "bg-green-600 text-white"
+                        ? "bg-green-700 text-white"
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                       }`}
                   >
@@ -864,7 +861,7 @@ export default function HRViewPage() {
             </div>
 
             <div>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-gray-400">Periode</p>
+              <p className="mb-2 text-xs font-medium text-gray-600">Periode</p>
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { value: "ALL", label: "Semua" },
@@ -880,7 +877,7 @@ export default function HRViewPage() {
                     onClick={() => setDateFilter(p.value)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors
                       ${dateFilter === p.value
-                        ? "bg-blue-600 text-white"
+                        ? "bg-green-700 text-white"
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                       }`}
                   >
@@ -938,7 +935,7 @@ export default function HRViewPage() {
                 type="button"
                 onClick={exportToExcel}
                 disabled={filteredSpls.length === 0}
-                className="flex items-center gap-1.5 rounded-xl bg-green-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-xl bg-green-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -949,7 +946,7 @@ export default function HRViewPage() {
                 type="button"
                 onClick={generateRekapPdf}
                 disabled={filteredSpls.length === 0}
-                className="flex items-center gap-1.5 rounded-xl bg-purple-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-xl bg-gray-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -963,7 +960,7 @@ export default function HRViewPage() {
 
       {/* Pagination */}
       {filteredSpls.length > 0 && (
-        <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-gray-100 bg-white px-5 py-3.5 shadow-sm sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-5 py-3.5 shadow-sm sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-gray-600">
             <span className="tabular-nums">
               {indexOfFirstItem + 1}–{Math.min(indexOfLastItem, filteredSpls.length)} dari {filteredSpls.length}
@@ -1002,7 +999,7 @@ export default function HRViewPage() {
                   onClick={() => handlePageChange(pageNumber)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors
                     ${currentPage === pageNumber
-                      ? "bg-green-600 text-white"
+                      ? "bg-green-700 text-white"
                       : "border border-gray-200 text-gray-600 hover:bg-gray-50"
                     }`}
                 >
@@ -1024,8 +1021,8 @@ export default function HRViewPage() {
 
       {/* SPL Cards / Empty State */}
       {filteredSpls.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white py-16 shadow-sm">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-gray-100 bg-white py-16 shadow-sm">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gray-100">
             <svg className="h-7 w-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>

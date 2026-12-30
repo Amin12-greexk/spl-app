@@ -1,12 +1,10 @@
 "use client"
 
-import { useState, useEffect, useCallback, useRef } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { Spl } from "@/types"
 import SplCard from "./SplCard"
 import SplDetailModal from "./SplDetailModal"
 import toast from "react-hot-toast"
-import { useStaggerAnimation } from "@/hooks/useGSAP"
-import gsap from "gsap"
 
 interface SplListProps {
   userRole?: string
@@ -27,18 +25,8 @@ export default function SplList({
   const [itemsPerPage, setItemsPerPage] = useState(12)
   const [totalItems, setTotalItems] = useState(0)
 
-  // GSAP stagger animation for cards
-  const gridRef = useStaggerAnimation<HTMLDivElement>({
-    stagger: 0.08,
-    duration: 0.4,
-    delay: 0.1,
-    direction: "up",
-    distance: 25,
-  })
-
-  // Track item being deleted for animation
+  // SPL yang sedang dihapus (kartunya diredupkan)
   const [deletingId, setDeletingId] = useState<string | null>(null)
-  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map())
 
   const fetchSpls = useCallback(async () => {
     setIsLoading(true)
@@ -81,20 +69,7 @@ export default function SplList({
       return
     }
 
-    // Start delete animation
     setDeletingId(id)
-    const cardElement = cardRefs.current.get(id)
-
-    // Animate card removal with GSAP
-    if (cardElement && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      await gsap.to(cardElement, {
-        opacity: 0,
-        scale: 0.8,
-        x: -20,
-        duration: 0.3,
-        ease: "power2.in",
-      })
-    }
 
     try {
       const response = await fetch(`/api/spl/${id}`, {
@@ -103,10 +78,6 @@ export default function SplList({
 
       if (!response.ok) {
         const data = await response.json()
-        // Reset animation if delete failed
-        if (cardElement) {
-          gsap.to(cardElement, { opacity: 1, scale: 1, x: 0, duration: 0.2 })
-        }
         throw new Error(data.error || "Gagal menghapus SPL")
       }
 
@@ -204,7 +175,7 @@ export default function SplList({
             {userRole === "STAFF" && (
               <a
                 href="/dashboard/staff/pengajuan"
-                className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white font-medium rounded-xl hover:from-green-700 hover:to-green-800 transition-colors duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
+                className="inline-flex items-center px-6 py-3 bg-green-700 text-white font-medium rounded-xl hover:bg-green-800 transition-colors duration-200 shadow-sm"
               >
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -217,21 +188,12 @@ export default function SplList({
       ) : (
         <>
           <div
-            ref={gridRef}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 lg:gap-6"
           >
           {spls.map((spl) => (
               <div
                 key={spl.id}
-                data-animate
-                className={`transform-gpu ${deletingId === spl.id ? 'pointer-events-none' : ''}`}
-                ref={(el) => {
-                  if (el) {
-                    cardRefs.current.set(spl.id, el)
-                  } else {
-                    cardRefs.current.delete(spl.id)
-                  }
-                }}
+                className={deletingId === spl.id ? 'pointer-events-none opacity-50' : undefined}
               >
                 <SplCard
                   spl={spl}
@@ -302,7 +264,7 @@ export default function SplList({
                             key={page}
                             onClick={() => handlePageChange(page)}
                             className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold ${currentPage === page
-                              ? "z-10 bg-green-600 text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
+                              ? "z-10 bg-green-700 text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
                               : "text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
                               }`}
                           >

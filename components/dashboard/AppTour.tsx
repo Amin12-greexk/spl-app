@@ -40,7 +40,7 @@ function CustomTooltip({
           70%  { box-shadow: 0 0 0 8px rgba(22,163,74,0); }
           100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); }
         }
-        .tour-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(22,163,74,0.35); }
+        .tour-btn-primary:hover { background: #166534 !important; }
         .tour-btn-secondary:hover { background: #f0fdf4; }
         .tour-btn-skip:hover { color: #374151; }
         
@@ -58,17 +58,16 @@ function CustomTooltip({
       `}</style>
 
             <div style={{
-                background: "linear-gradient(145deg, rgba(255,255,255,0.97), rgba(240,253,244,0.95))",
-                backdropFilter: "blur(20px)",
-                borderRadius: 16,
-                boxShadow: "0 20px 60px rgba(0,0,0,0.12), 0 0 0 1px rgba(22,163,74,0.08)",
+                background: "#ffffff",
+                borderRadius: 12,
+                boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
                 overflow: "hidden",
-                border: "1px solid rgba(22,163,74,0.12)",
+                border: "1px solid #e5e7eb",
             }}>
                 <div style={{ height: 3, background: "#e5e7eb" }}>
                     <div style={{
                         height: "100%", width: `${progress}%`,
-                        background: "linear-gradient(90deg, #16a34a, #22c55e, #4ade80)",
+                        background: "#15803d",
                         borderRadius: "0 4px 4px 0",
                         transition: "width 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
                     }} />
@@ -78,11 +77,9 @@ function CustomTooltip({
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                         <div style={{
                             width: 32, height: 32, borderRadius: 10,
-                            background: "linear-gradient(135deg, #16a34a, #22c55e)",
+                            background: "#15803d",
                             display: "flex", alignItems: "center", justifyContent: "center",
                             color: "white", fontSize: 14, fontWeight: 700,
-                            boxShadow: "0 4px 12px rgba(22,163,74,0.25)",
-                            animation: "tourPulseRing 2s infinite",
                         }}>
                             {index + 1}
                         </div>
@@ -91,8 +88,8 @@ function CustomTooltip({
                         </span>
                     </div>
                     <button {...skipProps} className="tour-btn-skip"
-                        style={{ background: "none", border: "none", color: "#9ca3af", fontSize: 12, cursor: "pointer", padding: "4px 8px", borderRadius: 6, transition: "color 0.2s", fontWeight: 500 }}>
-                        Lewati ✕
+                        style={{ background: "none", border: "none", color: "#6b7280", fontSize: 12, cursor: "pointer", padding: "4px 8px", borderRadius: 6, transition: "color 0.2s", fontWeight: 500 }}>
+                        Lewati
                     </button>
                 </div>
 
@@ -112,24 +109,23 @@ function CustomTooltip({
                         {index > 0 && (
                             <button {...backProps} className="tour-btn-secondary"
                                 style={{ background: "white", border: "1px solid #d1d5db", borderRadius: 10, padding: "8px 16px", fontSize: 13, fontWeight: 600, color: "#374151", cursor: "pointer", transition: "all 0.2s", display: "flex", alignItems: "center", gap: 4 }}>
-                                ← Kembali
+                                Kembali
                             </button>
                         )}
                     </div>
                     {continuous ? (
                         <button {...primaryProps} className="tour-btn-primary"
                             style={{
-                                background: isLastStep ? "linear-gradient(135deg, #16a34a, #15803d)" : "linear-gradient(135deg, #22c55e, #16a34a)",
+                                background: "#15803d",
                                 border: "none", borderRadius: 10, padding: "8px 20px",
                                 fontSize: 13, fontWeight: 600, color: "white", cursor: "pointer",
                                 transition: "all 0.2s", display: "flex", alignItems: "center", gap: 4,
-                                boxShadow: "0 4px 14px rgba(22,163,74,0.25)",
                             }}>
-                            {isLastStep ? "Selesai ✓" : "Lanjut →"}
+                            {isLastStep ? "Selesai" : "Lanjut"}
                         </button>
                     ) : (
                         <button {...closeProps} className="tour-btn-primary"
-                            style={{ background: "linear-gradient(135deg, #22c55e, #16a34a)", border: "none", borderRadius: 10, padding: "8px 20px", fontSize: 13, fontWeight: 600, color: "white", cursor: "pointer", transition: "all 0.2s", boxShadow: "0 4px 14px rgba(22,163,74,0.25)" }}>
+                            style={{ background: "#15803d", border: "none", borderRadius: 10, padding: "8px 20px", fontSize: 13, fontWeight: 600, color: "white", cursor: "pointer", transition: "all 0.2s" }}>
                             Tutup
                         </button>
                     )}
@@ -158,7 +154,7 @@ const joyrideProps = {
     styles: {
         options: { primaryColor: "#16a34a", zIndex: 10000, arrowColor: "rgba(255,255,255,0.97)" },
         overlay: { backgroundColor: "rgba(0, 0, 0, 0.45)" },
-        spotlight: { borderRadius: 12, boxShadow: "0 0 0 4px rgba(22,163,74,0.2), 0 0 30px rgba(22,163,74,0.15)" },
+        spotlight: { borderRadius: 12 },
     },
     locale: { back: "Kembali", close: "Tutup", last: "Selesai", next: "Lanjut", skip: "Lewati" },
 }
@@ -174,71 +170,71 @@ const SIDEBAR_STEPS_BY_ROLE: Record<string, Step[]> = {
         { target: ".tour-data-lama", content: "Data lembur lama sebelum aplikasi ini dibuat tersedia di sini.", title: "Menu Data Lama" },
     ],
     MANAGER: [
-        { target: ".tour-dashboard", content: "Dashboard Manager menampilkan ringkasan SPL dan antrian persetujuan.", title: "📊 Menu Dashboard", disableBeacon: true },
-        { target: ".tour-data-laporan-spl", content: "Lihat data dan laporan SPL seluruh karyawan di sini.", title: "📈 Data & Laporan SPL" },
-        { target: ".tour-persetujuan-spl", content: "Setujui atau tolak pengajuan SPL karyawan yang sudah diverifikasi.", title: "✅ Persetujuan SPL" },
-        { target: ".tour-kelola-kepala-dept", content: "Kelola data Kepala Departemen di sini.", title: "👥 Kelola Kepala Dept" },
+        { target: ".tour-dashboard", content: "Dashboard Manager menampilkan ringkasan SPL dan antrian persetujuan.", title: "Menu Dashboard", disableBeacon: true },
+        { target: ".tour-data-laporan-spl", content: "Lihat data dan laporan SPL seluruh karyawan di sini.", title: "Data & Laporan SPL" },
+        { target: ".tour-persetujuan-spl", content: "Setujui atau tolak pengajuan SPL karyawan yang sudah diverifikasi.", title: "Persetujuan SPL" },
+        { target: ".tour-kelola-kepala-dept", content: "Kelola data Kepala Departemen di sini.", title: "Kelola Kepala Dept" },
     ],
     HR: [
-        { target: ".tour-dashboard", content: "Dashboard HR menampilkan ringkasan data lembur dan kehadiran karyawan.", title: "📊 Menu Dashboard", disableBeacon: true },
-        { target: ".tour-data-laporan-spl", content: "Akses data dan laporan SPL seluruh karyawan di sini.", title: "📈 Data & Laporan SPL" },
-        { target: ".tour-cek-absensi", content: "Periksa data absensi karyawan melalui menu ini.", title: "📋 Cek Absensi" },
-        { target: ".tour-pengajuan-spl-saya", content: "Gunakan menu ini untuk mengajukan SPL untuk diri Anda sendiri.", title: "📝 Menu Pengajuan SPL" },
-        { target: ".tour-telat-input", content: "SPL manual yang dibuat oleh superadmi nmenunggu tanda tangan Anda tersedia di sini.", title: "⏰ Menu Telat Input" },
+        { target: ".tour-dashboard", content: "Dashboard HR menampilkan ringkasan data lembur dan kehadiran karyawan.", title: "Menu Dashboard", disableBeacon: true },
+        { target: ".tour-data-laporan-spl", content: "Akses data dan laporan SPL seluruh karyawan di sini.", title: "Data & Laporan SPL" },
+        { target: ".tour-cek-absensi", content: "Periksa data absensi karyawan melalui menu ini.", title: "Cek Absensi" },
+        { target: ".tour-pengajuan-spl-saya", content: "Gunakan menu ini untuk mengajukan SPL untuk diri Anda sendiri.", title: "Menu Pengajuan SPL" },
+        { target: ".tour-telat-input", content: "SPL manual yang dibuat oleh Super Admin dan menunggu tanda tangan Anda tersedia di sini.", title: "Menu Telat Input" },
     ],
     GA: [
-        { target: ".tour-dashboard", content: "Dashboard GA menampilkan ringkasan SPL tim yang perlu dikelola.", title: "📊 Menu Dashboard", disableBeacon: true },
-        { target: ".tour-persetujuan-spl-tim", content: "Setujui atau tolak pengajuan SPL dari anggota tim Anda.", title: "✅ Persetujuan SPL Tim" },
-        { target: ".tour-data-spl-tim", content: "Lihat semua data SPL tim Anda di sini.", title: "📋 Data SPL Tim" },
-        { target: ".tour-telat-input", content: "SPL manual yang dibuat oleh superadmi nmenunggu tanda tangan Anda tersedia di sini.", title: "⏰ Menu Telat Input" },
-        { target: ".tour-pengajuan-spl-saya", content: "Gunakan menu ini untuk mengajukan SPL untuk diri Anda sendiri.", title: "📝 Menu Pengajuan SPL" },
+        { target: ".tour-dashboard", content: "Dashboard GA menampilkan ringkasan SPL tim yang perlu dikelola.", title: "Menu Dashboard", disableBeacon: true },
+        { target: ".tour-persetujuan-spl-tim", content: "Setujui atau tolak pengajuan SPL dari anggota tim Anda.", title: "Persetujuan SPL Tim" },
+        { target: ".tour-data-spl-tim", content: "Lihat semua data SPL tim Anda di sini.", title: "Data SPL Tim" },
+        { target: ".tour-telat-input", content: "SPL manual yang dibuat oleh Super Admin dan menunggu tanda tangan Anda tersedia di sini.", title: "Menu Telat Input" },
+        { target: ".tour-pengajuan-spl-saya", content: "Gunakan menu ini untuk mengajukan SPL untuk diri Anda sendiri.", title: "Menu Pengajuan SPL" },
     ],
     // Karyawan departemen Security — jam reguler ditentukan oleh jadwal shift
     SECURITY_DEPT: [
-        { target: "body", content: "Selamat datang! Sebagai karyawan Departemen Security, jam reguler Anda ditentukan otomatis berdasarkan jadwal shift yang diatur oleh Admin setiap harinya — bukan jam kerja standar. Pastikan shift Anda sudah diisi sebelum mengajukan SPL.", title: "🛡️ Info Penting: Sistem Shift Security", placement: "center", disableBeacon: true },
-        { target: ".tour-dashboard", content: "Ini adalah menu Dashboard utama. Klik di sini untuk melihat ringkasan dan riwayat SPL Anda.", title: "🏠 Menu Dashboard" },
-        { target: ".tour-pengajuan-spl", content: "Gunakan menu ini untuk mengajukan SPL lembur. Sistem akan otomatis membaca jadwal shift Anda pada tanggal yang dipilih sebagai jam reguler — tidak perlu mengisi jam reguler secara manual.", title: "📝 Pengajuan SPL (Berbasis Shift)" },
-        { target: ".tour-telat-input", content: "Jika Admin menginput SPL untuk Anda dan membutuhkan tanda tangan, SPL tersebut muncul di sini.", title: "⏰ Menu Telat Input" },
-        { target: ".tour-data-lama", content: "Data lembur lama sebelum aplikasi ini dibuat tersedia di sini.", title: "📂 Data Lama" },
+        { target: "body", content: "Selamat datang! Sebagai karyawan Departemen Security, jam reguler Anda ditentukan otomatis berdasarkan jadwal shift yang diatur oleh Admin setiap harinya — bukan jam kerja standar. Pastikan shift Anda sudah diisi sebelum mengajukan SPL.", title: "Info Penting: Sistem Shift Security", placement: "center", disableBeacon: true },
+        { target: ".tour-dashboard", content: "Ini adalah menu Dashboard utama. Klik di sini untuk melihat ringkasan dan riwayat SPL Anda.", title: "Menu Dashboard" },
+        { target: ".tour-pengajuan-spl", content: "Gunakan menu ini untuk mengajukan SPL lembur. Sistem akan otomatis membaca jadwal shift Anda pada tanggal yang dipilih sebagai jam reguler — tidak perlu mengisi jam reguler secara manual.", title: "Pengajuan SPL (Berbasis Shift)" },
+        { target: ".tour-telat-input", content: "Jika Admin menginput SPL untuk Anda dan membutuhkan tanda tangan, SPL tersebut muncul di sini.", title: "Menu Telat Input" },
+        { target: ".tour-data-lama", content: "Data lembur lama sebelum aplikasi ini dibuat tersedia di sini.", title: "Data Lama" },
     ],
 }
 
 const DASHBOARD_STEPS: Step[] = [
-    { target: "body", content: "Sekarang kita lihat isi halaman Dashboard utama. Di sini Anda bisa memantau semua aktivitas SPL Anda.", title: "🏠 Halaman Dashboard", placement: "center", disableBeacon: true },
-    { target: "#dash-header", content: "Bagian ini menampilkan sambutan, nama, jabatan, dan departemen Anda.", title: "👋 Info Pengguna", placement: "bottom", disableBeacon: true },
-    { target: "#dash-history", content: "Tabel ini menampilkan riwayat semua SPL yang pernah Anda ajukan beserta statusnya.", title: "📋 Riwayat SPL", placement: "top", disableBeacon: true },
+    { target: "body", content: "Sekarang kita lihat isi halaman Dashboard utama. Di sini Anda bisa memantau semua aktivitas SPL Anda.", title: "Halaman Dashboard", placement: "center", disableBeacon: true },
+    { target: "#dash-header", content: "Bagian ini menampilkan sambutan, nama, jabatan, dan departemen Anda.", title: "Info Pengguna", placement: "bottom", disableBeacon: true },
+    { target: "#dash-history", content: "Tabel ini menampilkan riwayat semua SPL yang pernah Anda ajukan beserta statusnya.", title: "Riwayat SPL", placement: "top", disableBeacon: true },
 ]
 
 const MANAGER_DASHBOARD_STEPS: Step[] = [
-    { target: "body", content: "Ini adalah dashboard analitik Manager. Semua data SPL perusahaan tersaji dalam grafik interaktif.", title: "📊 Dashboard Analitik", placement: "center", disableBeacon: true },
-    { target: "#dash-header", content: "Header ini menampilkan identitas dan peran Anda sebagai Manager yang dapat memantau seluruh aktivitas lembur.", title: "👋 Selamat Datang, Manager", placement: "bottom", disableBeacon: true },
-    { target: "#manager-stats", content: "Empat kartu ini merangkum: total SPL perusahaan, jumlah karyawan yang pernah lembur, rata-rata durasi lembur per SPL, dan total SPL yang masih menunggu persetujuan.", title: "📈 Ringkasan Statistik", placement: "bottom", disableBeacon: true },
-    { target: "#manager-trend", content: "Grafik area ini menunjukkan tren jumlah pengajuan SPL per bulan selama 12 bulan terakhir. Gunakan untuk mendeteksi pola lembur musiman.", title: "📉 Tren SPL Bulanan", placement: "bottom", disableBeacon: true },
-    { target: "#manager-status", content: "Donut chart ini memperlihatkan distribusi status SPL: Menunggu GA (belum disetujui supervisor), Menunggu Manager (sudah di GA, siap review Anda), Disetujui, dan Ditolak.", title: "🍩 Distribusi Status", placement: "bottom", disableBeacon: true },
-    { target: "#manager-dept", content: "Grafik horizontal ini menampilkan 5 departemen dengan pengajuan SPL terbanyak. Berguna untuk memantau beban lembur per divisi.", title: "🏢 Top 5 Departemen", placement: "top", disableBeacon: true },
-    { target: "#manager-daily", content: "Grafik batang ini menunjukkan total jam lembur yang diajukan setiap hari dalam 7 hari terakhir.", title: "⏱️ Jam Lembur Harian", placement: "top", disableBeacon: true },
+    { target: "body", content: "Ini adalah dashboard analitik Manager. Semua data SPL perusahaan tersaji dalam grafik interaktif.", title: "Dashboard Analitik", placement: "center", disableBeacon: true },
+    { target: "#dash-header", content: "Header ini menampilkan identitas dan peran Anda sebagai Manager yang dapat memantau seluruh aktivitas lembur.", title: "Selamat Datang, Manager", placement: "bottom", disableBeacon: true },
+    { target: "#manager-stats", content: "Empat kartu ini merangkum: total SPL perusahaan, jumlah karyawan yang pernah lembur, rata-rata durasi lembur per SPL, dan total SPL yang masih menunggu persetujuan.", title: "Ringkasan Statistik", placement: "bottom", disableBeacon: true },
+    { target: "#manager-trend", content: "Grafik area ini menunjukkan tren jumlah pengajuan SPL per bulan selama 12 bulan terakhir. Gunakan untuk mendeteksi pola lembur musiman.", title: "Tren SPL Bulanan", placement: "bottom", disableBeacon: true },
+    { target: "#manager-status", content: "Donut chart ini memperlihatkan distribusi status SPL: Menunggu GA (belum disetujui supervisor), Menunggu Manager (sudah di GA, siap review Anda), Disetujui, dan Ditolak.", title: "Distribusi Status", placement: "bottom", disableBeacon: true },
+    { target: "#manager-dept", content: "Grafik horizontal ini menampilkan 5 departemen dengan pengajuan SPL terbanyak. Berguna untuk memantau beban lembur per divisi.", title: "Top 5 Departemen", placement: "top", disableBeacon: true },
+    { target: "#manager-daily", content: "Grafik batang ini menunjukkan total jam lembur yang diajukan setiap hari dalam 7 hari terakhir.", title: "Jam Lembur Harian", placement: "top", disableBeacon: true },
 ]
 
 const PENGAJUAN_STEPS: Step[] = [
-    { target: "body", content: "Ini adalah halaman Pengajuan SPL. Isi semua kolom yang diperlukan untuk mengajukan lembur.", title: "📝 Form Pengajuan SPL", placement: "center", disableBeacon: true },
-    { target: "#spl-tanggal", content: "Pilih tanggal lembur yang akan dilaksanakan. Jika tanggal sudah lewat, pengajuan akan masuk review Super Admin terlebih dahulu.", title: "📅 Tanggal Lembur", placement: "bottom", disableBeacon: true },
-    { target: "#spl-waktu", content: "Isi jam mulai dan jam selesai lembur. Klik kolom waktu untuk membuka picker jam.", title: "🕐 Waktu Lembur", placement: "top", disableBeacon: true },
-    { target: "#spl-alasan", content: "Jelaskan alasan lembur secara detail agar mudah dipertimbangkan oleh atasan.", title: "📋 Alasan Lembur", placement: "top", disableBeacon: true },
-    { target: "#spl-foto", content: "Lampirkan foto bukti lembur jika diperlukan. Klik section untuk membuka upload.", title: "📸 Foto Bukti", placement: "top", disableBeacon: true },
-    { target: "#spl-ttd", content: "Tanda tangani formulir di kanvas ini menggunakan mouse atau sentuhan. Wajib diisi sebelum mengirim.", title: "✍️ Tanda Tangan", placement: "top", disableBeacon: true },
+    { target: "body", content: "Ini adalah halaman Pengajuan SPL. Isi semua kolom yang diperlukan untuk mengajukan lembur.", title: "Form Pengajuan SPL", placement: "center", disableBeacon: true },
+    { target: "#spl-tanggal", content: "Pilih tanggal lembur yang akan dilaksanakan. Jika tanggal sudah lewat, pengajuan akan masuk review Super Admin terlebih dahulu.", title: "Tanggal Lembur", placement: "bottom", disableBeacon: true },
+    { target: "#spl-waktu", content: "Isi jam mulai dan jam selesai lembur. Klik kolom waktu untuk membuka picker jam.", title: "Waktu Lembur", placement: "top", disableBeacon: true },
+    { target: "#spl-alasan", content: "Jelaskan alasan lembur secara detail agar mudah dipertimbangkan oleh atasan.", title: "Alasan Lembur", placement: "top", disableBeacon: true },
+    { target: "#spl-foto", content: "Lampirkan foto bukti lembur jika diperlukan. Klik section untuk membuka upload.", title: "Foto Bukti", placement: "top", disableBeacon: true },
+    { target: "#spl-ttd", content: "Tanda tangani formulir di kanvas ini menggunakan mouse atau sentuhan. Wajib diisi sebelum mengirim.", title: "Tanda Tangan", placement: "top", disableBeacon: true },
 ]
 
 const TELAT_STEPS: Step[] = [
-    { target: "body", content: "Ini adalah halaman Telat Input SPL. Di sini Anda bisa menandatangani SPL yang dibuat oleh Super Admin.", title: "⏰ Halaman Telat Input", placement: "center", disableBeacon: true },
-    { target: "#telat-header", content: "Halaman ini menampilkan SPL yang sudah diinputkan Admin dan menunggu tanda tangan Anda.", title: "📋 Daftar SPL Tertunda", placement: "bottom", disableBeacon: true },
-    { target: "#telat-info", content: "Setelah Anda menandatangani, SPL akan otomatis diteruskan ke atasan untuk persetujuan.", title: "ℹ️ Informasi Penting", placement: "bottom", disableBeacon: true },
+    { target: "body", content: "Ini adalah halaman Telat Input SPL. Di sini Anda bisa menandatangani SPL yang dibuat oleh Super Admin.", title: "Halaman Telat Input", placement: "center", disableBeacon: true },
+    { target: "#telat-header", content: "Halaman ini menampilkan SPL yang sudah diinputkan Admin dan menunggu tanda tangan Anda.", title: "Daftar SPL Tertunda", placement: "bottom", disableBeacon: true },
+    { target: "#telat-info", content: "Setelah Anda menandatangani, SPL akan otomatis diteruskan ke atasan untuk persetujuan.", title: "Informasi Penting", placement: "bottom", disableBeacon: true },
 ]
 
 const GA_SPL_TIM_STEPS: Step[] = [
-    { target: "body", content: "Ini adalah halaman Data SPL Tim. Di sini Anda bisa memantau semua pengajuan lembur dari anggota tim Anda.", title: "👥 Data SPL Tim", placement: "center", disableBeacon: true },
-    { target: "#ga-header", content: "Header ini menampilkan ringkasan total SPL tim Anda secara keseluruhan.", title: "📊 Ringkasan SPL Tim", placement: "bottom", disableBeacon: true },
-    { target: "#ga-stats", content: "Kartu statistik ini menunjukkan jumlah SPL berdasarkan status: Menunggu Anda, Di Manager, Disetujui, dan Ditolak.", title: "📈 Statistik Status", placement: "bottom", disableBeacon: true },
-    { target: "#ga-filter", content: "Gunakan filter ini untuk mencari SPL berdasarkan nama karyawan, PIN, status, atau periode tanggal tertentu.", title: "🔍 Filter & Pencarian", placement: "bottom", disableBeacon: true },
+    { target: "body", content: "Ini adalah halaman Data SPL Tim. Di sini Anda bisa memantau semua pengajuan lembur dari anggota tim Anda.", title: "Data SPL Tim", placement: "center", disableBeacon: true },
+    { target: "#ga-header", content: "Header ini menampilkan ringkasan total SPL tim Anda secara keseluruhan.", title: "Ringkasan SPL Tim", placement: "bottom", disableBeacon: true },
+    { target: "#ga-stats", content: "Kartu statistik ini menunjukkan jumlah SPL berdasarkan status: Menunggu Anda, Di Manager, Disetujui, dan Ditolak.", title: "Statistik Status", placement: "bottom", disableBeacon: true },
+    { target: "#ga-filter", content: "Gunakan filter ini untuk mencari SPL berdasarkan nama karyawan, PIN, status, atau periode tanggal tertentu.", title: "Filter & Pencarian", placement: "bottom", disableBeacon: true },
 ]
 
 function getStepsByPhase(phase: PhaseKey, role: string, sidebarKey?: string): Step[] {
